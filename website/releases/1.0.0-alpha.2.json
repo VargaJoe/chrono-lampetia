@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0-alpha.2+6",
+  "source_commit": "cff31288ec25020fc2431cc9fb21ec134d2717d4",
+  "artifacts": [
+    {
+      "platform": "android",
+      "filename": "chrono-lampetia-1.0.0-alpha.2-build.6-android.apk",
+      "size": 105833874,
+      "sha256": "6e3da6f30f36a6cbbdc16e55eee10ea4aff614b3d57cb2960f1a51b8ab3d8f87",
+      "url": "https://github.com/VargaJoe/chrono-lampetia/releases/download/v1.0.0-alpha.2/chrono-lampetia-1.0.0-alpha.2-build.6-android.apk"
+    },
+    {
+      "platform": "windows",
+      "filename": "chrono-lampetia-1.0.0-alpha.2-build.6-windows-x64.zip",
+      "size": 60059011,
+      "sha256": "60b44e3166508ad326e4138a2940d7fd766fc83cd9790d92d9cd043d0c6ea926",
+      "url": "https://github.com/VargaJoe/chrono-lampetia/releases/download/v1.0.0-alpha.2/chrono-lampetia-1.0.0-alpha.2-build.6-windows-x64.zip"
+    },
+    {
+      "platform": "notices",
+      "filename": "notices.zip",
+      "size": 375378,
+      "sha256": "e0efea096d7e7882bac9aa9549c5ddafba5290c9dcc07ee0304f51d63be5af51",
+      "url": "https://github.com/VargaJoe/chrono-lampetia/releases/download/v1.0.0-alpha.2/notices.zip"
+    },
+    {
+      "platform": "source",
+      "filename": "Chrono-Lampetia-source.zip",
+      "size": 56660427,
+      "sha256": "fcaa4b3761e40d64ebee7d02b11c3b8c8a18a348699fb1b50f0f0b4df0e67da9",
+      "url": "https://github.com/VargaJoe/chrono-lampetia/releases/download/v1.0.0-alpha.2/Chrono-Lampetia-source.zip",
+      "source_commit": "cff31288ec25020fc2431cc9fb21ec134d2717d4",
+      "creator_inputs_sha256": "ebad0ba7f09f6edb7ad50c79b7388ec69ec481c1062a9fd29ef41b012a625b50"
+    },
+    {
+      "platform": "checksums",
+      "filename": "SHA256SUMS",
+      "size": 407,
+      "sha256": "6b6ef9412730f285518da165d070d6ae9b6b9d645ca743088bebb468044711ef",
+      "url": "https://github.com/VargaJoe/chrono-lampetia/releases/download/v1.0.0-alpha.2/SHA256SUMS"
+    }
+  ]
+}
