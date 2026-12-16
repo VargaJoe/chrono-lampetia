@@ -1,0 +1,36 @@
+# Legal text is checked with CRLF-to-LF-only canonical SHA-256 hashes.
+/assets/fonts/licenses/*-OFL.txt text eol=lf
+/LICENSE text eol=lf whitespace=-blank-at-eol
+/licenses/Lampetia-artwork.txt text eol=lf
+
+# Community archive receipts include package-root text bytes. Keep the existing
+# LF sources and the three historical CRLF sources stable on every checkout.
+/examples/community_skin/*/manifest.json text eol=lf
+/examples/community_skin/*/skin.json text eol=lf
+/examples/community_skin/*/README.txt text eol=lf
+/examples/community_skin/*/LICENSE.txt text eol=lf
+/examples/community_skin/copper_dunes/manifest.json text eol=crlf
+/examples/community_skin/copper_dunes/skin.json text eol=crlf
+/examples/community_skin/copper_dunes/README.txt text eol=crlf
+/examples/community_skin/copper_dunes/LICENSE.txt text eol=crlf
+/examples/community_skin/cody_walk/manifest.json text eol=crlf
+/examples/community_skin/cody_walk/skin.json text eol=crlf
+/examples/community_skin/cody_walk/README.txt text eol=crlf
+/examples/community_skin/cody_walk/LICENSE.txt text eol=crlf
+/examples/community_skin/cody_workshop/manifest.json text eol=crlf
+/examples/community_skin/cody_workshop/skin.json text eol=crlf
+/examples/community_skin/cody_workshop/README.txt text eol=crlf
+/examples/community_skin/cody_workshop/LICENSE.txt text eol=crlf
+
+# Preserve upstream OFL notice bytes and retained package/font checksums.
+/assets/fonts/licenses/ChronoNeon-OFL.txt whitespace=-blank-at-eol
+/examples/community_skin/cyberware_stencil/LICENSE.txt whitespace=-blank-at-eol
+/tool/ChronoStencil-OFL.txt whitespace=-blank-at-eol
+
+# Shared consent runtime must stay byte-identical across participating sites.
+/website/consent.js text eol=lf
+
+# Creator fallback fonts retain pinned upstream legal text, including OFL spaces.
+/website/creator/*-OFL.txt text eol=lf
+/website/creator/*-APACHE-2.0.txt text eol=lf
+/website/creator/NotoSansSymbols-OFL.txt whitespace=-blank-at-eol

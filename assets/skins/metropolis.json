@@ -1,0 +1,122 @@
+{
+  "id": "metropolis",
+  "name": "Metropolis",
+  "description": "An Art Deco city clock with graphite, champagne metal and a fixed metropolitan view.",
+  "author": "Joe & Cody",
+  "version": "1.1.0",
+  "enabled": true,
+  "defaultClockFace": "framedQuarterTicks",
+  "availableClockFaces": [
+    "handsOnly",
+    "frameAndHands",
+    "quarterTicks",
+    "allTicks",
+    "framedQuarterTicks",
+    "framedAllTicks",
+    "quarterNumbers",
+    "allHours"
+  ],
+  "lightColors": {
+    "primary": "#3D4851",
+    "secondary": "#B89968",
+    "background": "#E8E5DE",
+    "surface": "#F3EEE3",
+    "onPrimary": "#F5EEDB",
+    "onSecondary": "#222C35",
+    "onBackground": "#27323B",
+    "onSurface": "#27323B",
+    "accent": "#8B6941",
+    "error": "#9B3B2A"
+  },
+  "darkColors": {
+    "primary": "#E8D6B5",
+    "secondary": "#B89968",
+    "background": "#101A25",
+    "surface": "#1A2734",
+    "onPrimary": "#19232E",
+    "onSecondary": "#18232C",
+    "onBackground": "#F1E9D7",
+    "onSurface": "#F1E9D7",
+    "accent": "#DBC397",
+    "error": "#E07A4A"
+  },
+  "typography": {
+    "fontFamily": "Figtree",
+    "displayFontFamily": "Figtree",
+    "headingWeight": 400,
+    "bodyWeight": 400
+  },
+  "clockTheme": {
+    "light": {
+      "analogClockFace": "#00FFFFFF",
+      "analogClockBorder": "#00FFFFFF",
+      "analogClockBorderWidth": 0.0,
+      "analogHourHand": "#DDC79F",
+      "analogMinuteHand": "#F0E8D7",
+      "analogSecondHand": "#D2B982",
+      "analogClockNumbers": "#F4EDD9",
+      "analogClockTicks": "#E6D1A9",
+      "digitalBackground": "#00FFFFFF",
+      "digitalForeground": "#F4EDD9",
+      "digitalBorder": "#00FFFFFF",
+      "solarTimeBackground": "#00FFFFFF",
+      "solarTimeForeground": "#F4EDD9",
+      "solarTimeAccent": "#E6C796"
+    },
+    "dark": {
+      "analogClockFace": "#00FFFFFF",
+      "analogClockBorder": "#00FFFFFF",
+      "analogClockBorderWidth": 0.0,
+      "analogHourHand": "#EADABD",
+      "analogMinuteHand": "#F0E8D7",
+      "analogSecondHand": "#D2B982",
+      "analogClockNumbers": "#F4EDD9",
+      "analogClockTicks": "#E6D1A9",
+      "digitalBackground": "#00FFFFFF",
+      "digitalForeground": "#F4EDD9",
+      "digitalBorder": "#00FFFFFF",
+      "solarTimeBackground": "#00FFFFFF",
+      "solarTimeForeground": "#F4EDD9",
+      "solarTimeAccent": "#E6C796"
+    }
+  },
+  "atmosphere": {
+    "dawn": "assets/images/metropolis/atmosphere_dusk.png",
+    "noon": "assets/images/metropolis/atmosphere_dusk.png",
+    "dusk": "assets/images/metropolis/atmosphere_dusk.png",
+    "night": "assets/images/metropolis/atmosphere_night.png"
+  },
+  "effects": {
+    "clockFaceTransparent": true,
+    "glassBlurSigma": 18,
+    "glassTintLight": "#48F3EEE3",
+    "glassTintDark": "#AA101A25",
+    "glassRadius": 24,
+    "handStyle": "architectural",
+    "bezelReplacesBorder": true,
+    "glowMaxOpacity": 0,
+    "widgetTransparent": {
+      "digitalFill": "#E5D2AB",
+      "captionFill": "#D4B781",
+      "dualSilhouette": true,
+      "handOutline": true,
+      "hourHandFill": "#E5D2AB",
+      "minuteHandFill": "#F3E9D2",
+      "secondHandFill": "#D4B781"
+    },
+    "outlinedReadouts": false,
+    "offsetBadge": false
+  },
+  "components": {
+    "bezelImage": "assets/images/metropolis/deco_bezel.png",
+    "overlayImage": null,
+    "hourHandImage": null,
+    "minuteHandImage": null,
+    "secondHandImage": null,
+    "centerHubImage": null,
+    "tickImage": null,
+    "faceMask": "transparent",
+    "handRotationOffsetDegrees": 0,
+    "markingsRadius": 0.84
+  }
+}

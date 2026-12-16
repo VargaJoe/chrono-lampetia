@@ -1,0 +1,58 @@
+[
+  {
+    "id": "helio_sunburst_bezel",
+    "path": "examples/community_skin/helio_sunburst/assets/bezel.png",
+    "reference": "docs/design/helio/helio-symbolic-concept-01.png",
+    "transparent": true,
+    "prompt": "Create ONE production clock bezel asset based on the longer-ray golden solar crown in the reference board. The reference image is a STYLE AND GEOMETRY REFERENCE ONLY, not the output canvas. Output a square RGBA cutout, perfectly frontal, centered circular ring, warm gold/aged bronze relief, tapered long restrained rays with longer cardinal rays exactly like the pictured rejected first Helio direction. Main inner opening radius38% of image width, thin continuous polished gold ring between radius38\u201340%, rays taper outward to maximum47%, no cropping. Fully transparent center and outside; preserve a clear uninterrupted circular center. No clock hands, no center hub, no quarter markers, no ticks, no numerals, no letters, no background sky, no caption, no phone, no checkerboard pixels, no halo haze or luminous disk. The ray decoration is outside the inner ring and is never functional time indices. Fine three-dimensional bevels and realistic metal texture under neutral front/upper-left lighting; elegant longer-ray sun symbolism rather than a face. Only the isolated original bezel."
+  },
+  {
+    "id": "nature_naturalist_bezel",
+    "path": "examples/community_skin/nature_naturalist/assets/bezel.png",
+    "reference": "docs/design/nature-retreat/nature-concept-a-natural-01.png",
+    "transparent": true,
+    "prompt": "Create ONE production clock bezel asset matching the natural woodland twig ring on the reference board. The reference image is STYLE REFERENCE ONLY. Output a square RGBA cutout, frontal and perfectly centered circular construction: two thin intertwined realistic willow/twig strands, warm natural bark, a few small ivy leaves at irregular positions and restrained moss patches. Photorealistic organic craftsmanship as on the reference, NOT a storybook illustration, not ornate carved wood. Ring radius40\u201342% of image width; a few leaves/moss may extend to46%, never cropped; entirely clear circular center through radius37%. Full transparency inside and outside. No clock hands, no hub, no functional quarter markers, ticks or numerals; no text, no forest/background, no checkerboard pixels, no shadow disk. Only the delicate natural twig bezel with readable gaps, realistic small green leaves and subtle bark texture, neutral daylight material rendering."
+  },
+  {
+    "id": "cyberware_heavy_bezel",
+    "path": "examples/community_skin/cyberware_stencil/assets/bezel.png",
+    "reference": "docs/design/cyberpunk/cyberpunk-concept-02-modular.png",
+    "transparent": true,
+    "prompt": "Create ONE standalone production clock bezel matching the HEAVIER modular cyberware clock in reference concept02, before its later slim revision. Reference is a style/construction guide, not a requested design board. Square RGBA cutout, exact frontal circular view, centered. Retain thick chamfered gunmetal armour sectors, obvious seams, keyed replaceable modules, small exposed screws, cyan connector bays at the cardinals, magenta and cyan light conduits. This is deliberately the heavier rejected frame as an independent community variation; recognizable removable cybernetic modules, not a smooth consumer-watch case. Outer metal extent max47% of image width, inner clear opening through radius33%, all geometry fits with clear margin. No hands, center hub, functional indices/ticks/numbers, words, labels, detached exploded panels, external diagram, background city, checkerboard, broad glow halo or transparent purple fog. Genuine transparent center and surroundings; emission restricted to small ports/conduits. One mechanically assembled dark metal ring, physical bevels and material depth, source concept's heavy design preserved."
+  },
+  {
+    "id": "helio_sunburst_bezel_fit",
+    "path": "examples/community_skin/helio_sunburst/assets/bezel.png",
+    "reference": "examples/community_skin/helio_sunburst/assets/bezel.png",
+    "transparent": true,
+    "prompt": "Edit the provided isolated gold solar bezel. Keep the outermost cardinal ray tips at the same outer bounds and preserve the warm gold/bronze material, thin polished ring and long tapered ray character. The central clear opening is MUCH TOO SMALL: enlarge the circular opening from roughly58% of canvas width to82% of canvas width. Move the continuous gold ring outward and make it thin, then fit all rays into the remaining outer annulus. No ray or metal may intrude inside a circle of radius40% of canvas width. This larger inner void is essential for separately rendered long clock hands. The result must still be a bolder longer-ray crown than a plain thin sun ring, with subtle relief. Fully transparent center and exterior. No baked hands, hub, tick marks, numbers or background; no haze/checkerboard. One square front-facing RGBA asset, no cropping."
+  },
+  {
+    "id": "nature_naturalist_day",
+    "path": "examples/community_skin/nature_naturalist/assets/day.png",
+    "reference": "docs/design/nature-retreat/nature-concept-a-natural-01.png",
+    "transparent": false,
+    "prompt": "Generate ONE clean portrait wallpaper for the Naturalist community clock skin, based on the DAY forest background in the supplied reference board. The board is an art-direction reference only; extract/reconstruct a full unoccluded forest scene, not a screenshot or collage. Photorealistic quiet woodland footpath, tall deciduous trunks, green ivy and low moss, dappled warm sunlight through leaves, realistic soft atmospheric depth, tactile bark and foliage. The upper/middle area is calm enough for a separate clock overlay. Match the reference's understated natural forest rather than the later storybook skin. Natural sunlit forest, no artificial or magical glows. No clock, circular bezel, hands, numbers, lettering, interface icons, map, people, animals, buildings, phone frame, watermark or inset. One edge-to-edge vertical2:3 scene, no borders. This is a newly reconstructed independent daylight still from the archived concept, not runtime relighting."
+  },
+  {
+    "id": "nature_naturalist_night",
+    "path": "examples/community_skin/nature_naturalist/assets/night.png",
+    "reference": "docs/design/nature-retreat/nature-concept-a-natural-01.png",
+    "transparent": false,
+    "prompt": "Generate ONE clean portrait NIGHT wallpaper matching the natural photographic woodland art direction of the supplied archived concept board. Reference board is style only: reconstruct a complete unoccluded forest path at night, with tall trunks, dense ivy, moss and subtle cool moonlit canopy light, deep green/blue shadows and believable soft atmospheric depth. Preserve a quiet readable upper region for a separately drawn clock. Independent night painting; do not attempt pixel-identical geometry, frozen clouds or software color grading of a day image. No magical plants, glowing mushrooms, fireflies, lamps, people, animals, buildings. Absolutely no clock/ring/hands, numbers, text, UI controls, map, phone hardware, frame, watermark or inset. One edge-to-edge vertical2:3 forest scene. Luminous enough to read its natural depth without being daytime or a black silhouette."
+  },
+  {
+    "id": "urban_precision_day",
+    "path": "examples/community_skin/urban_precision/assets/day.png",
+    "reference": "docs/design/metropolis/metropolis-concept-a-urban-precision-01.png",
+    "transparent": false,
+    "prompt": "Generate ONE clean portrait city wallpaper based on the left DAY view in the archived Urban Precision concept board. The board is only a background art-direction reference. Full scene: a rainy modern metropolitan rooftop terrace overlooking layered steel/glass and stone towers, subtle distant landmark spire, cloudy blue-grey daylight, wet terrace foreground with realistic subdued sky reflections. Restrained photographic architecture, clean visual hierarchy, calm upper region behind a future separate clock. Daylight is natural and bright enough; exterior lamps and decorative neon are OFF, windows mostly reflect the cloudy sky rather than emitting bright painted light. Reconstruct this original rejected alternative's quieter cold-steel city character. No clock, bezel, hands, numbers, typography, UI buttons, map, phone, watermark, sign lettering or collage. Edge-to-edge vertical2:3 wallpaper. No artificial window-light overlay or runtime relighting."
+  },
+  {
+    "id": "urban_precision_night",
+    "path": "examples/community_skin/urban_precision/assets/night.png",
+    "reference": "docs/design/metropolis/metropolis-concept-a-urban-precision-01.png",
+    "transparent": false,
+    "prompt": "Generate ONE clean portrait NIGHT city wallpaper matching the right-hand Urban Precision archived concept's photographic steel-blue rainy rooftop character. Reference board is art direction only; produce complete unoccluded architecture, layered urban towers and distant spire, wet rooftop terrace foreground, dark blue rainy atmosphere. Realistic small warm interior lights in selected irregular windows and a few believable terrace/street lights, with subtle wet reflections; no uniform yellow grids, painted window rectangles or giant neon facade. Keep upper scene relatively quiet for a separate transparent clock overlay. Independent original nighttime scene, no requirement for exact building correspondence to daylight and no color-matrix simulation. No clock/ring/hands, digits, letters, UI, map, phone frame, people, watermark or collage. One edge-to-edge vertical2:3 image."
+  }
+]

@@ -1,0 +1,146 @@
+Chrono Lampetia artwork and skin terms
+
+Copyright (c) 2025-2026 VargaJoe. All rights reserved except as stated below.
+
+These terms cover the project's original artwork, including its icons, logos
+and clock graphics, and the skin designs and configurations that include
+these terms in their LICENSE.txt.
+
+You may use these materials and make copies and modifications for your own
+personal use. Sharing or distributing the originals or modified versions,
+separately or as part of another package or application, requires prior
+permission from the rights holder, except as follows.
+
+You may redistribute a complete, unmodified official Chrono Lampetia
+application release for a platform free of charge. Preserve the original
+package, all included materials, licenses, copyright and attribution
+notices intact. The code license still requires access to the matching
+source. You may also pass on the corresponding official source archive
+unchanged and free of charge for that purpose.
+
+This exception does not permit extracting and sharing protected
+materials, repackaging them, distributing standalone skin packages
+or including these materials in modified applications. These restrictions
+apply even when sharing for free.
+
+These terms do not restrict the separately licensed source code,
+materials such as fonts and CC0 templates,
+or your independently created contributions, including original skins
+made with Skin Studio. They grant no trademark rights.
+
+New raster reconstructions were generated for this collection.
+Previously generated project backgrounds retain their source attribution; see README.txt.
+No CC0 declaration or external/game/system font redistribution is introduced.
+App-bundled font aliases remain covered by the application's separate OFL notices.
+
+CHRONOSTENCIL FONT LICENSE
+
+Copyright 2026 The Chrono Lampetia Project Authors
+No Reserved Font Names.
+
+ChronoStencil Regular: original TYPE A chamfered geometric stencil display face.
+This font shares the project-owned, coordinate-built glyph geometry in
+  tool/build_chrono_neon_font.py: glyph_shapes() and contours()
+and applies original diagonal stencil openings in
+  tool/build_chrono_stencil_font.py.
+Two diagonal cuts preserve solid strokes; microscopic cut debris is discarded.
+Punctuation is chamfered without cuts. There are no horizontal slat bands.
+No existing font binary, external/game/system font outline, proprietary font
+data, or traced raster glyph is used as an input. Lowercase characters alias
+the designed capitals. Digits have tabular 680-unit advances in a 1000-unit em.
+Coverage: digits, A-Z/a-z, colon, plus, hyphen, Unicode minus, dot, space, em dash.
+The reproducible builder uses pinned tool/chrono_neon_font_requirements.txt
+and fixed timestamps. This font is monochrome vector TrueType Font Software;
+color, lighting and effects belong to the application, not the font outlines.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.

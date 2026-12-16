@@ -1,0 +1,65 @@
+CHRONO LAMPETIA — 1.0.0-alpha.2+6
+Experimental preview. Read the accompanying privacy and known-limitations files.
+
+WINDOWS
+Extract the complete ZIP, then run solar_time.exe beside its DLLs and data folder.
+Requires Windows x64 and the Microsoft Visual C++ x64 runtime. The application is
+unsigned and Windows may display SmartScreen. Settings are in per-user AppData,
+not beside the executable; deleting the extracted folder does not erase settings.
+
+ANDROID
+Install the owner-signed APK only after checking its SHA-256. Android may require
+permission to install from your chosen file manager/browser. Keep your existing
+installation and data. A signed alpha.1 release can be updated in place with
+the same package ID and signer. Private debug installations remain separate.
+
+FIRST USE
+Choose a location or grant foreground GPS access. Solar time differs from
+civil time. Today shows estimated sunrise, solar noon and sunset. City search
+and map tiles need internet. The clock works locally with saved coordinates.
+Widget updates may be delayed by battery restrictions.
+
+SKIN STUDIO
+Create a skin at https://lampetia.vargajoe.eu/create/?lang=en and download
+the .solar-skin file. Your selected files stay in the browser. Open Settings
+→ Community skin packages → Import skin package. Preview the file, select
+Use this skin and Apply. Use alpha.2 or newer for all four browser templates.
+Keep your download to edit the skin again.
+
+SOURCE CODE
+Chrono Lampetia Code License 1.0 permits use and modification. Code may
+be shared only free of charge, with matching source including any changes
+under the same license. In-app monetization is prohibited. You may pass on
+the complete original app package and matching official source archive
+unchanged and free with all notices. Other redistribution of protected artwork
+requires permission. Official community skin sharing is free. Download
+Chrono-Lampetia-source.zip for this version alongside the app at
+https://lampetia.vargajoe.eu/en/#source. See NOTICE.md and LICENSE.txt.
+Artwork, fonts and community skins retain their individual terms.
+
+MAGYAR ÚTMUTATÓ
+Kísérleti kiadás. A teljes Windows ZIP-et csomagold ki, majd indítsd a
+solar_time.exe fájlt. A Windows x64-es Visual C++ futtatókörnyezet szükséges.
+Az alkalmazás nincs digitálisan aláírva. A beállítások az AppData alatt maradnak.
+Androidon ellenőrizd az APK SHA-256 összegét. A korábbi kiadást frissítsd,
+ne töröld az alkalmazást vagy az adatait. A fejlesztői tesztapp külön marad.
+Válassz helyet, vagy engedélyezd az előtérben a GPS-t. A napidő eltér a
+polgári időtől. A térkép és a városkeresés internetet igényel. Mentett
+helyen az óra offline is működik. Az energiatakarékosság késleltetheti a widgetet.
+
+A https://lampetia.vargajoe.hu/create/?lang=hu oldalon készíts saját skint.
+A képek és betűtípusok a böngészőben maradnak. Mentsd el a .solar-skin fájlt,
+majd az alpha.2 vagy újabb appban nyisd meg a Settings → Community skin packages
+→ Import skin package menüt. Az előnézet után válaszd a Use this skin és az
+Apply lehetőséget. A mentett fájlt később újra szerkesztheted.
+
+A Chrono Lampetia Code License 1.0 alapján a kód használható és módosítható.
+Csak ingyen adható tovább. A címzetteknek a módosításokat is tartalmazó
+forráskódot ugyanezzel a licenccel kell elérhetővé tenni. Az alkalmazásba
+tilos bevételszerző funkciót építeni. A teljes hivatalos alkalmazáscsomag és
+a hozzá tartozó eredeti forráscsomag változatlanul, minden jelöléssel együtt
+ingyen továbbadható. A védett grafikák más terjesztéséhez engedély kell.
+A hivatalos közösségi skinmegosztás ingyenes. A verzióhoz tartozó
+Chrono-Lampetia-source.zip a letöltések mellett található a
+https://lampetia.vargajoe.hu/hu/#source címen. A grafikák, betűtípusok és
+közösségi skinek saját feltételei megmaradnak. Lásd a NOTICE.md és LICENSE.txt fájlt.

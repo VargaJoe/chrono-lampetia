@@ -1,0 +1,53 @@
+{
+  "tool": "built-in image_gen",
+  "selected_concept": "docs/design/nature-retreat/nature-concept-b-storybook-01.png",
+  "prompts": "docs/design/nature-retreat/production-asset-prompts.json",
+  "assets": [
+    {
+      "path": "assets/images/nature_retreat/storybook_bezel.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "bytes": 753374,
+      "sha256": "670eed6a1dc2cf571a2f51f653ba5507960918f0099053db4c81513080a8ab6b"
+    },
+    {
+      "path": "assets/images/nature_retreat/storybook_dawn.png",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGB",
+      "bytes": 2377934,
+      "sha256": "6e06a5d98384f0e61d1391116c809e766ed3943ae72eacf05c9570dc70578164"
+    },
+    {
+      "path": "assets/images/nature_retreat/storybook_dusk.png",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGB",
+      "bytes": 2352516,
+      "sha256": "7dd5c93f454914c98b74e5c807511282d7b58824b363d761965177abd3bc28e7"
+    },
+    {
+      "path": "assets/images/nature_retreat/storybook_night.png",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGB",
+      "bytes": 2317448,
+      "sha256": "0d0dabeb726c2a38893a004e45c1d8d29423215380b6f53823d166ab635a631c"
+    },
+    {
+      "path": "assets/images/nature_retreat/storybook_noon.png",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGB",
+      "bytes": 2390997,
+      "sha256": "02d1f0e1e25fdb4ef8e4590992e74c1362f976207539bff262d0e6cf241e1f49"
+    }
+  ],
+  "native_components": {
+    "hand_style": "botanical",
+    "source": "lib/src/features/clock/presentation/analog_clock.dart",
+    "description": "Procedural pale wooden tapered hands, leaf hour tip, wooden hub and independent leaf quarter/hour marks; ordinary clock time angles and shared exact pivot."
+  },
+  "retained_asset_policy": "The originally accepted separate storybook dawn/noon/dusk/night PNGs are active again. Fixed-scene lighting experiment abandoned by owner."
+}

@@ -1,0 +1,9 @@
+Ivory & Brass declarative community skin configuration and documentation
+Copyright 2026 The Chrono Lampetia Project Authors
+
+Dedicated to the public domain under CC0 1.0 Universal:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+This package contains no image assets or font files. Figtree and Fraunces refer
+to app-bundled fonts distributed under their own SIL Open Font License notices.
+The native hand/dial renderer is application code and is not included here.

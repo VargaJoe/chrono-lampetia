@@ -1,0 +1,118 @@
+{
+  "id": "community.cody_workshop",
+  "name": "Cody - Thought Workshop",
+  "version": "1.0.1",
+  "author": "Joe & Cody",
+  "description": "A personal thought workshop: warm paper, petrol bookcloth, a C monogram, brass nameplate and fountain-pen hands.",
+  "enabled": true,
+  "defaultClockFace": "quarterNumbers",
+  "availableClockFaces": [
+    "handsOnly",
+    "frameAndHands",
+    "quarterTicks",
+    "allTicks",
+    "framedQuarterTicks",
+    "framedAllTicks",
+    "quarterNumbers",
+    "allHours"
+  ],
+  "lightColors": {
+    "primary": "#173F40",
+    "secondary": "#AC7C39",
+    "background": "#F2E7D5",
+    "surface": "#FFF6E8",
+    "onPrimary": "#FFF6E8",
+    "onSecondary": "#10262C",
+    "onBackground": "#173F40",
+    "onSurface": "#173F40",
+    "accent": "#B47B29",
+    "error": "#A73D36"
+  },
+  "darkColors": {
+    "primary": "#F6E6C7",
+    "secondary": "#C59A59",
+    "background": "#102A32",
+    "surface": "#10262C",
+    "onPrimary": "#10262C",
+    "onSecondary": "#10262C",
+    "onBackground": "#F6E6C7",
+    "onSurface": "#F6E6C7",
+    "accent": "#D89A38",
+    "error": "#FFB4AB"
+  },
+  "typography": {
+    "fontFamily": "Figtree",
+    "displayFontFamily": "Fraunces",
+    "headingWeight": 400,
+    "bodyWeight": 400
+  },
+  "clockTheme": {
+    "light": {
+      "analogClockFace": "#FFF6E8",
+      "analogClockBorder": "#C59A59",
+      "analogClockBorderWidth": 1.4,
+      "analogHourHand": "#C59A59",
+      "analogMinuteHand": "#F6E6C7",
+      "analogSecondHand": "#DC931E",
+      "analogClockNumbers": "#173F40",
+      "analogClockTicks": "#173F40",
+      "digitalBackground": "#00000000",
+      "digitalForeground": "#173F40",
+      "digitalBorder": "#00000000",
+      "solarTimeBackground": "#00000000",
+      "solarTimeForeground": "#173F40",
+      "solarTimeAccent": "#C59A59"
+    },
+    "dark": {
+      "analogClockFace": "#10262C",
+      "analogClockBorder": "#C59A59",
+      "analogClockBorderWidth": 1.4,
+      "analogHourHand": "#C59A59",
+      "analogMinuteHand": "#F6E6C7",
+      "analogSecondHand": "#DC931E",
+      "analogClockNumbers": "#F6E6C7",
+      "analogClockTicks": "#F6E6C7",
+      "digitalBackground": "#00000000",
+      "digitalForeground": "#F6E6C7",
+      "digitalBorder": "#00000000",
+      "solarTimeBackground": "#00000000",
+      "solarTimeForeground": "#F6E6C7",
+      "solarTimeAccent": "#C59A59"
+    }
+  },
+  "components": {
+    "bezelImage": "assets/bezel.png",
+    "hourHandImage": "assets/hand_hour.png",
+    "minuteHandImage": "assets/hand_minute.png",
+    "secondHandImage": "assets/hand_second.png",
+    "centerHubImage": "assets/center_hub.png",
+    "markingsRadius": 0.8
+  },
+  "effects": {
+    "clockFaceTransparent": false,
+    "handStyle": "image",
+    "numeralStyle": "arabic",
+    "solidBackground": false,
+    "outlinedReadouts": false,
+    "offsetBadge": false,
+    "bezelReplacesBorder": true,
+    "glowMaxOpacity": 0,
+    "widgetTransparent": {
+      "digitalFill": "#F6E6C7",
+      "captionFill": "#C59A59",
+      "dualSilhouette": true,
+      "handOutline": true,
+      "hourHandFill": "#F6E6C7",
+      "minuteHandFill": "#F6E6C7",
+      "secondHandFill": "#DC931E",
+      "glowOpacity": 0,
+      "glowBlurDp": 0
+    }
+  },
+  "atmosphere": {
+    "dawn": "assets/day.png",
+    "noon": "assets/day.png",
+    "dusk": "assets/night.png",
+    "night": "assets/night.png"
+  }
+}

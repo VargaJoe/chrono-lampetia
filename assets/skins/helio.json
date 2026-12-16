@@ -1,0 +1,117 @@
+{
+  "id": "helio",
+  "name": "Helio",
+  "description": "A golden solar crown dedicated to Helios, with luminous skies and sculpted hands.",
+  "author": "Joe & Cody",
+  "version": "1.1.0",
+  "enabled": true,
+  "defaultClockFace": "framedQuarterTicks",
+  "availableClockFaces": [
+    "handsOnly",
+    "frameAndHands",
+    "quarterTicks",
+    "allTicks",
+    "framedQuarterTicks",
+    "framedAllTicks",
+    "quarterNumbers",
+    "allHours"
+  ],
+  "lightColors": {
+    "primary": "#8A5A22",
+    "secondary": "#D6AC63",
+    "background": "#EEE6D9",
+    "surface": "#F5EDDE",
+    "onPrimary": "#FFF8E7",
+    "onSecondary": "#3E250E",
+    "onBackground": "#4B2C12",
+    "onSurface": "#4B2C12",
+    "accent": "#B78035",
+    "error": "#9B3B2A"
+  },
+  "darkColors": {
+    "primary": "#D8B574",
+    "secondary": "#AD7938",
+    "background": "#07162B",
+    "surface": "#102239",
+    "onPrimary": "#142034",
+    "onSecondary": "#F5E5C2",
+    "onBackground": "#F7E8C8",
+    "onSurface": "#F7E8C8",
+    "accent": "#D8B574",
+    "error": "#E07A4A"
+  },
+  "typography": {
+    "fontFamily": "Figtree",
+    "displayFontFamily": "Fraunces",
+    "headingWeight": 400,
+    "bodyWeight": 400
+  },
+  "clockTheme": {
+    "light": {
+      "analogClockFace": "#00FFFFFF",
+      "analogClockBorder": "#D6AF69",
+      "analogClockBorderWidth": 1.4,
+      "analogHourHand": "#D6AA5E",
+      "analogMinuteHand": "#D9B36C",
+      "analogSecondHand": "#D9B573",
+      "analogClockNumbers": "#573315",
+      "analogClockTicks": "#C39345",
+      "digitalBackground": "#00FFFFFF",
+      "digitalForeground": "#573315",
+      "digitalBorder": "#00FFFFFF",
+      "solarTimeBackground": "#00FFFFFF",
+      "solarTimeForeground": "#573315",
+      "solarTimeAccent": "#976626"
+    },
+    "dark": {
+      "analogClockFace": "#00FFFFFF",
+      "analogClockBorder": "#D6AF69",
+      "analogClockBorderWidth": 1.4,
+      "analogHourHand": "#D6AA5E",
+      "analogMinuteHand": "#D9B36C",
+      "analogSecondHand": "#D9B573",
+      "analogClockNumbers": "#F7E7C6",
+      "analogClockTicks": "#C39345",
+      "digitalBackground": "#00FFFFFF",
+      "digitalForeground": "#F7E7C6",
+      "digitalBorder": "#00FFFFFF",
+      "solarTimeBackground": "#00FFFFFF",
+      "solarTimeForeground": "#F7E7C6",
+      "solarTimeAccent": "#DDBA78"
+    }
+  },
+  "atmosphere": {
+    "dawn": "assets/images/helio/symbolic_dawn.png",
+    "noon": "assets/images/helio/symbolic_noon.png",
+    "dusk": "assets/images/helio/symbolic_dusk.png",
+    "night": "assets/images/helio/symbolic_night.png"
+  },
+  "effects": {
+    "clockFaceTransparent": true,
+    "glassBlurSigma": 18,
+    "glassTintLight": "#48F7F1E3",
+    "glassTintDark": "#381A2435",
+    "glassRadius": 24,
+    "handStyle": "sculpted",
+    "widgetTransparent": {
+      "digitalFill": "#D6B071",
+      "captionFill": "#D6B071",
+      "dualSilhouette": true,
+      "handOutline": true,
+      "hourHandFill": "#D6AA5E",
+      "minuteHandFill": "#D9B36C",
+      "secondHandFill": "#D9B573",
+      "ringFill": "#D6AF69",
+      "tickFill": "#C39345"
+    },
+    "bezelReplacesBorder": true,
+    "glowMaxOpacity": 0,
+    "outlinedReadouts": false,
+    "offsetBadge": true
+  },
+  "components": {
+    "bezelImage": "assets/images/helio/symbolic_bezel.png",
+    "faceMask": "transparent",
+    "markingsRadius": 0.74
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": "community.cody_walk",
+  "name": "Cody - A Shared Walk",
+  "version": "1.0.1",
+  "author": "Joe & Cody",
+  "description": "A quiet autumn walk with Cody and her apricot poodle. Leaf-green hands and a fine amber frame over a personal photograph.",
+  "enabled": true,
+  "defaultClockFace": "frameAndHands",
+  "availableClockFaces": [
+    "handsOnly",
+    "frameAndHands",
+    "quarterTicks",
+    "allTicks",
+    "framedQuarterTicks",
+    "framedAllTicks",
+    "quarterNumbers",
+    "allHours"
+  ],
+  "lightColors": {
+    "primary": "#29473D",
+    "secondary": "#B18B51",
+    "background": "#F3EEE4",
+    "surface": "#FFF8EB",
+    "onPrimary": "#FFFAED",
+    "onSecondary": "#101C2B",
+    "onBackground": "#29473D",
+    "onSurface": "#29473D",
+    "accent": "#B18B51",
+    "error": "#A73D36"
+  },
+  "darkColors": {
+    "primary": "#F6E7C7",
+    "secondary": "#B18B51",
+    "background": "#182C27",
+    "surface": "#263E35",
+    "onPrimary": "#101C2B",
+    "onSecondary": "#101C2B",
+    "onBackground": "#FFF8EB",
+    "onSurface": "#FFF8EB",
+    "accent": "#B18B51",
+    "error": "#FFB4AB"
+  },
+  "typography": {
+    "fontFamily": "Figtree",
+    "displayFontFamily": "Figtree",
+    "headingWeight": 400,
+    "bodyWeight": 400
+  },
+  "clockTheme": {
+    "light": {
+      "analogClockFace": "#00000000",
+      "analogClockBorder": "#E3C894",
+      "analogClockBorderWidth": 1.3,
+      "analogHourHand": "#234B40",
+      "analogMinuteHand": "#234B40",
+      "analogSecondHand": "#E3C894",
+      "analogClockNumbers": "#FFF8E8",
+      "analogClockTicks": "#FFF8E8",
+      "digitalBackground": "#F2FFF8EB",
+      "digitalForeground": "#244139",
+      "digitalBorder": "#B18B51",
+      "solarTimeBackground": "#F2FFF8EB",
+      "solarTimeForeground": "#244139",
+      "solarTimeAccent": "#7F683D"
+    },
+    "dark": {
+      "analogClockFace": "#00000000",
+      "analogClockBorder": "#E3C894",
+      "analogClockBorderWidth": 1.3,
+      "analogHourHand": "#234B40",
+      "analogMinuteHand": "#234B40",
+      "analogSecondHand": "#E3C894",
+      "analogClockNumbers": "#FFF8E8",
+      "analogClockTicks": "#FFF8E8",
+      "digitalBackground": "#F2FFF8EB",
+      "digitalForeground": "#244139",
+      "digitalBorder": "#B18B51",
+      "solarTimeBackground": "#F2FFF8EB",
+      "solarTimeForeground": "#244139",
+      "solarTimeAccent": "#7F683D"
+    }
+  },
+  "components": {
+    "faceMask": "transparent",
+    "markingsRadius": 0.9
+  },
+  "effects": {
+    "clockFaceTransparent": true,
+    "handStyle": "eyelet",
+    "numeralStyle": "arabic",
+    "solidBackground": false,
+    "outlinedReadouts": true,
+    "offsetBadge": false,
+    "glowMaxOpacity": 0,
+    "widgetTransparent": {
+      "digitalFill": "#F6E7C7",
+      "captionFill": "#E3C894",
+      "dualSilhouette": true,
+      "handOutline": true,
+      "hourHandFill": "#F6E7C7",
+      "minuteHandFill": "#F6E7C7",
+      "secondHandFill": "#E3C894",
+      "ringFill": "#E3C894",
+      "tickFill": "#F6E7C7",
+      "glowOpacity": 0,
+      "glowBlurDp": 0
+    }
+  },
+  "backgroundImage": "assets/photo.png"
+}

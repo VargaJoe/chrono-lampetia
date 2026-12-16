@@ -1,0 +1,9 @@
+{
+  "status": "owner_approved_implemented",
+  "tool": "built-in image_gen",
+  "image": "docs/design/cyberpunk/cyberpunk-concept-03-slim.png",
+  "prompt": "docs/design/cyberpunk/cyberpunk-concept-03-slim.prompt.txt",
+  "edit_target": "docs/design/cyberpunk/cyberpunk-concept-02-modular.png",
+  "requested_changes": "Approx25% narrower radial armour band, flatter panels and smaller connector bays; retain modular joints, keyed connections and articulated hands. Apply selected B lettering to the app preview.",
+  "scope": "Approved for production by owner ok, mehet. Source concept retained; implementation provenance in production-assets.json."
+}

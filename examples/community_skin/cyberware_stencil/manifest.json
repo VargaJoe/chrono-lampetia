@@ -1,0 +1,10 @@
+{
+  "formatVersion": 1,
+  "id": "community.cyberware_stencil",
+  "name": "Cyberware Stencil",
+  "version": "1.0.0",
+  "author": "Joe & Cody",
+  "fonts": {
+    "ChronoStencil": "assets/ChronoStencil.ttf"
+  }
+}

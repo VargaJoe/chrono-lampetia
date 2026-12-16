@@ -1,0 +1,127 @@
+{
+  "id": "cyberpunk",
+  "name": "Cyberpunk",
+  "description": "Slim modular cyberware, articulated hands and striped neon lettering above a rainy city.",
+  "author": "Joe & Cody",
+  "version": "2.1.0",
+  "enabled": true,
+  "defaultClockFace": "framedAllTicks",
+  "availableClockFaces": [
+    "handsOnly",
+    "frameAndHands",
+    "quarterTicks",
+    "allTicks",
+    "framedQuarterTicks",
+    "framedAllTicks",
+    "quarterNumbers",
+    "allHours"
+  ],
+  "lightColors": {
+    "primary": "#1F004F",
+    "secondary": "#00FFF0",
+    "background": "#F0F0F0",
+    "surface": "#FFFFFF",
+    "onPrimary": "#FFFFFF",
+    "onSecondary": "#000000",
+    "onBackground": "#0D0D0D",
+    "onSurface": "#0D0D0D",
+    "accent": "#FF2D95",
+    "error": "#FF2D95"
+  },
+  "darkColors": {
+    "primary": "#FF2D95",
+    "secondary": "#00FFF0",
+    "background": "#0D0D0D",
+    "surface": "#1F004F",
+    "onPrimary": "#000000",
+    "onSecondary": "#000000",
+    "onBackground": "#E8FFFC",
+    "onSurface": "#E8FFFC",
+    "accent": "#00FFF0",
+    "error": "#FF2D95"
+  },
+  "typography": {
+    "fontFamily": "Figtree",
+    "displayFontFamily": "ChronoNeon",
+    "headingWeight": 400,
+    "bodyWeight": 400
+  },
+  "clockTheme": {
+    "light": {
+      "analogClockFace": "#00FFFFFF",
+      "analogClockBorder": "#00FFFFFF",
+      "analogClockBorderWidth": 0.0,
+      "analogHourHand": "#DCE6EE",
+      "analogMinuteHand": "#37F3FF",
+      "analogSecondHand": "#FF3BC8",
+      "analogClockNumbers": "#D7FFF9",
+      "analogClockTicks": "#6CFFF5",
+      "digitalBackground": "#00FFFFFF",
+      "digitalForeground": "#73FFF4",
+      "digitalBorder": "#00FFFFFF",
+      "solarTimeBackground": "#00FFFFFF",
+      "solarTimeForeground": "#F0FFF9",
+      "solarTimeAccent": "#FF4CCF"
+    },
+    "dark": {
+      "analogClockFace": "#00FFFFFF",
+      "analogClockBorder": "#00FFFFFF",
+      "analogClockBorderWidth": 0.0,
+      "analogHourHand": "#DCE6EE",
+      "analogMinuteHand": "#37F3FF",
+      "analogSecondHand": "#FF3BC8",
+      "analogClockNumbers": "#D7FFF9",
+      "analogClockTicks": "#6CFFF5",
+      "digitalBackground": "#00FFFFFF",
+      "digitalForeground": "#73FFF4",
+      "digitalBorder": "#00FFFFFF",
+      "solarTimeBackground": "#00FFFFFF",
+      "solarTimeForeground": "#F0FFF9",
+      "solarTimeAccent": "#FF4CCF"
+    }
+  },
+  "atmosphere": {
+    "dawn": "assets/images/cyberpunk/atmosphere_night.png",
+    "noon": "assets/images/cyberpunk/atmosphere_night.png",
+    "dusk": "assets/images/cyberpunk/atmosphere_night.png",
+    "night": "assets/images/cyberpunk/atmosphere_night.png"
+  },
+  "effects": {
+    "clockFaceTransparent": true,
+    "glassBlurSigma": 18,
+    "glassTintLight": "#48FFFFFF",
+    "glassTintDark": "#AA080612",
+    "glassRadius": 24,
+    "handStyle": "cybernetic",
+    "bezelReplacesBorder": true,
+    "glowMaxOpacity": 0,
+    "widgetTransparent": {
+      "digitalFill": "#8CFFF8",
+      "captionFill": "#FF4CCF",
+      "dualSilhouette": true,
+      "glowColor": "#00FFF0",
+      "glowOpacity": 0.22,
+      "glowBlurDp": 3,
+      "handOutline": true,
+      "hourHandFill": "#DCE6EE",
+      "minuteHandFill": "#37F3FF",
+      "secondHandFill": "#FF3BC8",
+      "tickFill": "#6CFFF5"
+    },
+    "neonDisplay": true,
+    "outlinedReadouts": false,
+    "offsetBadge": false
+  },
+  "components": {
+    "bezelImage": "assets/images/cyberpunk/modular_bezel.png",
+    "overlayImage": null,
+    "hourHandImage": null,
+    "minuteHandImage": null,
+    "secondHandImage": null,
+    "centerHubImage": null,
+    "tickImage": null,
+    "faceMask": "transparent",
+    "handRotationOffsetDegrees": 0,
+    "markingsRadius": 0.72
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "community.cyberpunk_legacy",
+  "name": "Cyberpunk Legacy",
+  "description": "Magenta and cyan neon streets with a dense futuristic dial.",
+  "author": "Iris",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultClockFace": "framedAllTicks",
+  "availableClockFaces": [
+    "handsOnly",
+    "frameAndHands",
+    "quarterTicks",
+    "allTicks",
+    "framedQuarterTicks",
+    "framedAllTicks",
+    "quarterNumbers",
+    "allHours"
+  ],
+  "lightColors": {
+    "primary": "#1F004F",
+    "secondary": "#00FFF0",
+    "background": "#F0F0F0",
+    "surface": "#FFFFFF",
+    "onPrimary": "#FFFFFF",
+    "onSecondary": "#000000",
+    "onBackground": "#0D0D0D",
+    "onSurface": "#0D0D0D",
+    "accent": "#FF2D95",
+    "error": "#FF2D95"
+  },
+  "darkColors": {
+    "primary": "#FF2D95",
+    "secondary": "#00FFF0",
+    "background": "#0D0D0D",
+    "surface": "#1F004F",
+    "onPrimary": "#000000",
+    "onSecondary": "#000000",
+    "onBackground": "#E8FFFC",
+    "onSurface": "#E8FFFC",
+    "accent": "#00FFF0",
+    "error": "#FF2D95"
+  },
+  "typography": {
+    "fontFamily": "Figtree",
+    "displayFontFamily": "IBMPlexMono",
+    "headingWeight": 600,
+    "bodyWeight": 400
+  },
+  "clockTheme": {
+    "light": {
+      "analogClockFace": "#00FFFFFF",
+      "analogClockBorder": "#00FFFFFF",
+      "analogClockBorderWidth": 0.0,
+      "analogHourHand": "#FF2D95",
+      "analogMinuteHand": "#0D0D0D",
+      "analogSecondHand": "#00FFF0",
+      "analogClockNumbers": "#1F004F",
+      "analogClockTicks": "#1F004F",
+      "digitalBackground": "#00FFFFFF",
+      "digitalForeground": "#1F004F",
+      "digitalBorder": "#00FFFFFF",
+      "solarTimeBackground": "#00FFFFFF",
+      "solarTimeForeground": "#1F004F",
+      "solarTimeAccent": "#FF2D95"
+    },
+    "dark": {
+      "analogClockFace": "#00FFFFFF",
+      "analogClockBorder": "#00FFFFFF",
+      "analogClockBorderWidth": 0.0,
+      "analogHourHand": "#FF2D95",
+      "analogMinuteHand": "#E8FFFC",
+      "analogSecondHand": "#00FFF0",
+      "analogClockNumbers": "#E8FFFC",
+      "analogClockTicks": "#00FFF0",
+      "digitalBackground": "#00FFFFFF",
+      "digitalForeground": "#E8FFFC",
+      "digitalBorder": "#00FFFFFF",
+      "solarTimeBackground": "#00FFFFFF",
+      "solarTimeForeground": "#E8FFFC",
+      "solarTimeAccent": "#00FFF0"
+    }
+  },
+  "atmosphere": {
+    "dawn": "assets/atmosphere_night.png",
+    "noon": "assets/atmosphere_night.png",
+    "dusk": "assets/atmosphere_night.png",
+    "night": "assets/atmosphere_night.png"
+  },
+  "effects": {
+    "clockFaceTransparent": true,
+    "glassBlurSigma": 18,
+    "glassTintLight": "#48FFFFFF",
+    "glassTintDark": "#AA080612",
+    "glassRadius": 24,
+    "handStyle": "image",
+    "bezelReplacesBorder": true,
+    "glowMaxOpacity": 0.1,
+    "widgetTransparent": {
+      "digitalFill": "#00FFF0",
+      "captionFill": "#FF2D95",
+      "dualSilhouette": true,
+      "glowColor": "#00FFF0",
+      "glowOpacity": 0.5,
+      "glowBlurDp": 6,
+      "handOutline": true,
+      "hourHandFill": "#C8D0D8",
+      "minuteHandFill": "#C8D0D8",
+      "secondHandFill": "#00FFF0"
+    }
+  },
+  "components": {
+    "bezelImage": "assets/bezel.png",
+    "overlayImage": null,
+    "hourHandImage": "assets/hand_hour.png",
+    "minuteHandImage": "assets/hand_minute.png",
+    "secondHandImage": "assets/hand_second.png",
+    "centerHubImage": "assets/center_hub.png",
+    "tickImage": null,
+    "faceMask": "transparent",
+    "handRotationOffsetDegrees": 0,
+    "markingsRadius": 0.59
+  }
+}

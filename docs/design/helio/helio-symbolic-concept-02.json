@@ -1,0 +1,11 @@
+{
+  "edit_target": "helio-symbolic-concept-01.png",
+  "kind": "design-concept-variant",
+  "generator": "built-in image_gen",
+  "status": "comparison-pending",
+  "notes": "Generated comparison mockup, not a Flutter screenshot or a production asset. Original concept preserved. Visual inspection confirmed the finer corona and retained layout/palette/content; generative edit is not a pixel-identity guarantee.",
+  "created": "2026-11-06",
+  "image": "helio-symbolic-concept-02.png",
+  "requested_change": "Approximately 25% shorter and 15% slimmer decorative corona rays on both themes; preserve the rest of the design.",
+  "prompt": "helio-symbolic-concept-02.prompt.txt"
+}

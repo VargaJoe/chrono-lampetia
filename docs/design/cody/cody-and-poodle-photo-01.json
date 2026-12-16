@@ -1,0 +1,9 @@
+{
+  "status": "approved-photo-for-clock-design",
+  "tool": "image_gen (built-in)",
+  "image": "cody-and-poodle-photo-01.png",
+  "prompt": "cody-and-poodle-photo-01.prompt.txt",
+  "sha256": "48ce5477087e68cb569790512109e25de85067a9446d0457d8efe7b99b83866a",
+  "identity_reference": "cody-profile-draft-reference-remake.png",
+  "new_clock_face_or_package": false
+}

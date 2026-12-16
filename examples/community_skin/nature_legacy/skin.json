@@ -1,0 +1,117 @@
+{
+  "id": "community.nature_legacy",
+  "name": "Nature Retreat Legacy",
+  "description": "A forest retreat with a vine bezel and twig hands.",
+  "author": "Iris",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultClockFace": "framedQuarterTicks",
+  "availableClockFaces": [
+    "handsOnly",
+    "frameAndHands",
+    "quarterTicks",
+    "allTicks",
+    "framedQuarterTicks",
+    "framedAllTicks",
+    "quarterNumbers",
+    "allHours"
+  ],
+  "lightColors": {
+    "primary": "#2F5233",
+    "secondary": "#8EC6C5",
+    "background": "#E5D9B6",
+    "surface": "#F7F1E3",
+    "onPrimary": "#FFFFFF",
+    "onSecondary": "#1A2E1C",
+    "onBackground": "#2F5233",
+    "onSurface": "#2F5233",
+    "accent": "#6E4B3A",
+    "error": "#9B3B2A"
+  },
+  "darkColors": {
+    "primary": "#A8D5A2",
+    "secondary": "#2F5233",
+    "background": "#1A2E1C",
+    "surface": "#243828",
+    "onPrimary": "#1A2E1C",
+    "onSecondary": "#E5D9B6",
+    "onBackground": "#F5EFE6",
+    "onSurface": "#F5EFE6",
+    "accent": "#D9A066",
+    "error": "#E07A4A"
+  },
+  "typography": {
+    "fontFamily": "Figtree",
+    "displayFontFamily": "Fraunces",
+    "headingWeight": 600,
+    "bodyWeight": 400
+  },
+  "clockTheme": {
+    "light": {
+      "analogClockFace": "#00FFFFFF",
+      "analogClockBorder": "#00FFFFFF",
+      "analogClockBorderWidth": 0.0,
+      "analogHourHand": "#5B3A29",
+      "analogMinuteHand": "#3E2A1F",
+      "analogSecondHand": "#7B8F47",
+      "analogClockNumbers": "#2F5233",
+      "analogClockTicks": "#6E4B3A",
+      "digitalBackground": "#00FFFFFF",
+      "digitalForeground": "#2F5233",
+      "digitalBorder": "#00FFFFFF",
+      "solarTimeBackground": "#00FFFFFF",
+      "solarTimeForeground": "#2F5233",
+      "solarTimeAccent": "#6E4B3A"
+    },
+    "dark": {
+      "analogClockFace": "#00FFFFFF",
+      "analogClockBorder": "#00FFFFFF",
+      "analogClockBorderWidth": 0.0,
+      "analogHourHand": "#E5D9B6",
+      "analogMinuteHand": "#D9A066",
+      "analogSecondHand": "#A8D5A2",
+      "analogClockNumbers": "#F5EFE6",
+      "analogClockTicks": "#8EC6C5",
+      "digitalBackground": "#00FFFFFF",
+      "digitalForeground": "#F5EFE6",
+      "digitalBorder": "#00FFFFFF",
+      "solarTimeBackground": "#00FFFFFF",
+      "solarTimeForeground": "#F5EFE6",
+      "solarTimeAccent": "#D9A066"
+    }
+  },
+  "atmosphere": {
+    "noon": "assets/atmosphere_day.png",
+    "dusk": "assets/atmosphere_dusk.png"
+  },
+  "effects": {
+    "clockFaceTransparent": true,
+    "glassBlurSigma": 18,
+    "glassTintLight": "#48F7F1E3",
+    "glassTintDark": "#38243828",
+    "glassRadius": 24,
+    "handStyle": "image",
+    "bezelReplacesBorder": true,
+    "glowMaxOpacity": 0.08,
+    "widgetTransparent": {
+      "digitalFill": "#2F5233",
+      "captionFill": "#6E4B3A",
+      "dualSilhouette": true,
+      "handOutline": true,
+      "hourHandFill": "#E5D9B6",
+      "minuteHandFill": "#D9A066",
+      "secondHandFill": "#A8D5A2"
+    }
+  },
+  "components": {
+    "bezelImage": "assets/bezel.png",
+    "overlayImage": null,
+    "hourHandImage": "assets/hand_hour.png",
+    "minuteHandImage": "assets/hand_minute.png",
+    "secondHandImage": "assets/hand_second.png",
+    "centerHubImage": "assets/center_hub.png",
+    "tickImage": null,
+    "faceMask": "transparent",
+    "markingsRadius": 0.78
+  }
+}

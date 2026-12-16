@@ -1,0 +1,34 @@
+Chrono Lampetia artwork and skin terms
+
+Copyright (c) 2025-2026 VargaJoe. All rights reserved except as stated below.
+
+These terms cover the project's original artwork, including its icons, logos
+and clock graphics, and the skin designs and configurations that include
+these terms in their LICENSE.txt.
+
+You may use these materials and make copies and modifications for your own
+personal use. Sharing or distributing the originals or modified versions,
+separately or as part of another package or application, requires prior
+permission from the rights holder, except as follows.
+
+You may redistribute a complete, unmodified official Chrono Lampetia
+application release for a platform free of charge. Preserve the original
+package, all included materials, licenses, copyright and attribution
+notices intact. The code license still requires access to the matching
+source. You may also pass on the corresponding official source archive
+unchanged and free of charge for that purpose.
+
+This exception does not permit extracting and sharing protected
+materials, repackaging them, distributing standalone skin packages
+or including these materials in modified applications. These restrictions
+apply even when sharing for free.
+
+These terms do not restrict the separately licensed source code,
+materials such as fonts and CC0 templates,
+or your independently created contributions, including original skins
+made with Skin Studio. They grant no trademark rights.
+
+New raster reconstructions were generated for this collection.
+Previously generated project backgrounds retain their source attribution; see README.txt.
+No CC0 declaration or external/game/system font redistribution is introduced.
+App-bundled font aliases remain covered by the application's separate OFL notices.

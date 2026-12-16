@@ -1,0 +1,13 @@
+{
+  "image": "helio-symbolic-concept-01.png",
+  "created": "2026-11-06",
+  "status": "owner-review-pending",
+  "notes": "Generated UI concept, not a Flutter screenshot or a production skin asset. Owner chose the symbolic direction for a trial; exact rendering and artwork remain subject to discussion.",
+  "reference_images": [
+    "build/skin-review/review/helio_light_noon.png",
+    "build/skin-review/review/helio_dark_night.png"
+  ],
+  "generator": "built-in image_gen",
+  "kind": "design-concept",
+  "prompt": "helio-symbolic-concept-01.prompt.txt"
+}

@@ -1,0 +1,108 @@
+{
+  "id": "community.ivory_brass",
+  "name": "Ivory & Brass",
+  "version": "1.0.0",
+  "author": "Chrono Lampetia Project Authors",
+  "description": "Original ivory and midnight-blue clock with a fine brass frame, blue steel eyelet hands and Roman numerals. Native geometry with a solid light/dark palette.",
+  "enabled": true,
+  "defaultClockFace": "allHours",
+  "availableClockFaces": [
+    "handsOnly",
+    "frameAndHands",
+    "quarterTicks",
+    "allTicks",
+    "framedQuarterTicks",
+    "framedAllTicks",
+    "quarterNumbers",
+    "allHours"
+  ],
+  "lightColors": {
+    "primary": "#28557B",
+    "secondary": "#AA8C56",
+    "background": "#F3F0E7",
+    "surface": "#FFFAED",
+    "onPrimary": "#FFFAED",
+    "onSecondary": "#101C2B",
+    "onBackground": "#243D58",
+    "onSurface": "#243D58",
+    "accent": "#8D6F3E",
+    "error": "#A73D36"
+  },
+  "darkColors": {
+    "primary": "#A2C6DE",
+    "secondary": "#D0B88A",
+    "background": "#101C2B",
+    "surface": "#192B3D",
+    "onPrimary": "#101C2B",
+    "onSecondary": "#101C2B",
+    "onBackground": "#F0EADD",
+    "onSurface": "#F0EADD",
+    "accent": "#D0B88A",
+    "error": "#FFB4AB"
+  },
+  "typography": {
+    "fontFamily": "Figtree",
+    "displayFontFamily": "Fraunces",
+    "headingWeight": 400,
+    "bodyWeight": 400
+  },
+  "clockTheme": {
+    "light": {
+      "analogClockFace": "#FFFAED",
+      "analogClockBorder": "#AA8C56",
+      "analogClockBorderWidth": 1.6,
+      "analogHourHand": "#28557B",
+      "analogMinuteHand": "#28557B",
+      "analogSecondHand": "#AA8C56",
+      "analogClockNumbers": "#243D58",
+      "analogClockTicks": "#243D58",
+      "digitalBackground": "#00000000",
+      "digitalForeground": "#243D58",
+      "digitalBorder": "#00000000",
+      "solarTimeBackground": "#00000000",
+      "solarTimeForeground": "#243D58",
+      "solarTimeAccent": "#8D6F3E"
+    },
+    "dark": {
+      "analogClockFace": "#192B3D",
+      "analogClockBorder": "#AA8C56",
+      "analogClockBorderWidth": 1.6,
+      "analogHourHand": "#A2C6DE",
+      "analogMinuteHand": "#A2C6DE",
+      "analogSecondHand": "#AA8C56",
+      "analogClockNumbers": "#E2E4DD",
+      "analogClockTicks": "#E2E4DD",
+      "digitalBackground": "#00000000",
+      "digitalForeground": "#F0EADD",
+      "digitalBorder": "#00000000",
+      "solarTimeBackground": "#00000000",
+      "solarTimeForeground": "#F0EADD",
+      "solarTimeAccent": "#D0B88A"
+    }
+  },
+  "components": {
+    "markingsRadius": 0.91
+  },
+  "effects": {
+    "clockFaceTransparent": false,
+    "handStyle": "eyelet",
+    "numeralStyle": "roman",
+    "solidBackground": true,
+    "outlinedReadouts": false,
+    "offsetBadge": true,
+    "glowMaxOpacity": 0,
+    "widgetTransparent": {
+      "digitalFill": "#F0EADD",
+      "captionFill": "#D0B88A",
+      "dualSilhouette": true,
+      "handOutline": true,
+      "hourHandFill": "#A2C6DE",
+      "minuteHandFill": "#A2C6DE",
+      "secondHandFill": "#D0B88A",
+      "ringFill": "#D0B88A",
+      "tickFill": "#E2E4DD",
+      "glowOpacity": 0,
+      "glowBlurDp": 0
+    }
+  }
+}

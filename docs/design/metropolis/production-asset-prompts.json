@@ -1,0 +1,17 @@
+{
+  "tool": "built-in image_gen",
+  "selected_concept": "docs/design/metropolis/metropolis-concept-b-art-deco-01.png",
+  "geometry_policy": "One permanent master bitmap; four solar-time states use deterministic runtime pointwise lighting and source-anchored lights.",
+  "assets": [
+    {
+      "id": "deco_scene_master",
+      "transparent": false,
+      "prompt": "Use case: precise-object-edit\nAsset type: ONE permanent background master bitmap for Chrono Lampetia's approved Metropolis B skin.\nInput image1: owner-approved Metropolis B two-panel concept. EDIT TARGET is the LEFT daylight panel's city background; the right panel is only a mood reference, DO NOT blend city geometry from it.\nPrimary request: extract the LEFT panel's architectural city scene as one portrait9:16 full-bleed background, cleanly remove EVERY clock, ring, hands, digits, captions, icons, location field and white comparison frame. Reconstruct only the formerly occluded sky/buildings/background. Preserve the exact visible building silhouettes, ledges, stepped rooftops, window grids, parapet foreground, wet terrace, camera perspective and horizon from the LEFT panel as closely as possible. This image becomes the sole geometry for all four times of day; do not add or replace visible buildings.\nStyle: restrained sophisticated Art Deco metropolitan architecture, stone/steel stepped towers at left/right, softly hazy anonymous city in distance, pearly grey-blue overcast daylight, gently warm window interiors and wet terrace reflections. Retain calm open sky in upper third for a clock, quiet darker city forms behind future mid-screen ivory text. Preserve warm-lit windows already in the scene as visible but subtle rectangles so the runtime can accent them later. No bright sun disk, no moon, no stars.\nOutput: ONE image, no side-by-side panels, no UI, no frame, no text, no clock elements, no new foreground objects, no people, no neon/cyberpunk elements. Buildings and camera must be coherent; detailed but not noisy. Daytime with enough midtone detail to support deterministic runtime night relighting."
+    },
+    {
+      "id": "deco_bezel",
+      "transparent": true,
+      "prompt": "Use case: background-extraction\nAsset type: ONE isolated production bezel for Chrono Lampetia's approved Metropolis B analog clock.\nInput image1: approved Metropolis B concept, reference for the CIRCULAR clock bezel's material/shape.\nPrimary request: reproduce ONLY the clean thin circular ring, dark graphite metal with a subtle stepped cross-section and a narrow satin champagne-brass outer fillet, inner dark recessed line, refined precision and soft realistic material shading. Keep the ring slender and continuous, no sunburst/crown or bulky decoration.\nSquare canvas; exact centered perfect circle, main ring radius44% of image width, thin ring band about2% of image width. Transparent background, completely transparent center including the whole inner disk radius40%, and clear outer4% margins. Opaque ring material with anti-aliased clean edges. No baked hand shadows in center and no haze disk.\nCrucial: REMOVE ALL four functional quarter markers from the reference; functional stepped quarter indices will be drawn independently by code. No ticks or numerals, no hands, no hub, no sky/city, no opaque face, no colored matte fringe, no glowing aura. Output only the graphite/champagne circular metal bezel with genuine alpha."
+    }
+  ]
+}

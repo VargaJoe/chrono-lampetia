@@ -1,0 +1,7 @@
+Use case: precise-object-edit
+Asset type: correction of the isolated Cyberpunk production bezel.
+Image1 is the EDIT TARGET isolated bezel draft. Image2 is the approved slim design03, supporting proportions reference.
+Change ONLY the ring thickness, panel bulk and alpha cleanup. Preserve the materials, modular segment/joint design, four small connector bays, cyan/magenta conduits and front-facing centered circle.
+The draft ring is TOO THICK. Make the whole band about35% slimmer by moving the inner edge OUTWARD; keep outer diameter the same. The main body should occupy roughly radius42%-47% of canvas width, with connector hardware inside radius40%-48%. Even the inward-facing connector tips must stay outside radius39%. Every pixel in the central disk radius38% of image width must be genuinely transparent (alpha0). Keep all fine functional ticks/numbers/hands absent.
+Remove the hazy grey/cyan/magenta outer cloud/fringe: it must not be a glow disk or matte. Keep light only within/on the conduits and an extremely tight edge bloom. All canvas edges and outermost1.5% margins fully transparent (alpha0). Opaque detailed metal, crisp tiny mechanical joints; no disconnected hardware, no text, no background.
+Square PNG, real RGBA transparency. Match the narrow, flatter wearable cyberware proportions of image2, without reverting to an ordinary smooth watch. This is an isolated production layer, not a full design board.

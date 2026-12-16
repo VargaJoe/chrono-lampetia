@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Chrono Lampetia</string>
+    <string name="widget_description">Chrono Lampetia clock widget</string>
+    <string name="widget_description_2x2">Chrono Lampetia — 2×2 analog</string>
+    <string name="widget_description_2x2_digital">Chrono Lampetia — 2×2 digital</string>
+    <string name="widget_description_4x2">Chrono Lampetia — 4×2 with digital time</string>
+    <string name="widget_placeholder">Open Chrono Lampetia to refresh widget</string>
+</resources>
+

@@ -1,0 +1,49 @@
+{
+  "tool": "built-in image_gen",
+  "selected_concept": "docs/design/metropolis/metropolis-concept-b-art-deco-01.png",
+  "prompts": "docs/design/metropolis/production-asset-prompts.json",
+  "assets": [
+    {
+      "path": "assets/images/metropolis/deco_bezel.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "bytes": 524400,
+      "sha256": "4db87f6e9db78cd86c1e9dfbe2748e4acb2be1f6da91c6bc5ae27b0fe33dcfe4"
+    },
+    {
+      "path": "assets/images/metropolis/deco_scene_master.png",
+      "width": 941,
+      "height": 1672,
+      "mode": "RGB",
+      "bytes": 2072113,
+      "sha256": "a8f04d9eb9ae57921f4f2ae5b02affe7eea85646adaac74ed8a0a259754da68c"
+    },
+    {
+      "path": "assets/images/metropolis/deco_scene_sunlit_v2.png",
+      "width": 941,
+      "height": 1672,
+      "mode": "RGB",
+      "bytes": 2118842,
+      "sha256": "fcc4a73de82cbfa31b29a43e3940ac76587b42610dfe094039a65261f24ae10a"
+    }
+  ],
+  "geometry_policy": "Owner abandoned geometry locking and runtime relighting; original independent urban stills restored. First Art Deco B and Urban Precision A concepts remain unchanged references.",
+  "native_components": {
+    "hand_style": "architectural",
+    "source": "lib/src/features/clock/presentation/analog_clock.dart",
+    "description": "Native faceted metal hour/minute hands, fine seconds, machined hub and independently removable stepped quarter/hour markers."
+  },
+  "active_master": null,
+  "active_master_prompt": "docs/design/metropolis/sunlit-master-v2.prompt.txt",
+  "previous_master_status": "deco_scene_master.png retained as inactive history: owner rejected prelit daylight",
+  "window_light_anchors": null,
+  "lamp_policy": "No runtime relighting or painted window emission active.",
+  "active_atmosphere": {
+    "dawn": "assets/images/metropolis/atmosphere_dusk.png",
+    "noon": "assets/images/metropolis/atmosphere_dusk.png",
+    "dusk": "assets/images/metropolis/atmosphere_dusk.png",
+    "night": "assets/images/metropolis/atmosphere_night.png"
+  },
+  "experiment_status": "rejected_inactive"
+}

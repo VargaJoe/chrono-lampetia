@@ -1,0 +1,20 @@
+{
+  "status": "review_concepts_not_implemented",
+  "tool": "built-in image_gen",
+  "input_roles": {
+    "docs/images/nature-retreat/current-day.png": "current production daylight layout reference",
+    "docs/images/nature-retreat/current-dusk.png": "current production dusk layout reference"
+  },
+  "variants": [
+    {
+      "id": "nature-concept-a-natural-01",
+      "image": "docs/design/nature-retreat/nature-concept-a-natural-01.png",
+      "prompt": "docs/design/nature-retreat/nature-concept-a-natural-01.prompt.txt"
+    },
+    {
+      "id": "nature-concept-b-storybook-01",
+      "image": "docs/design/nature-retreat/nature-concept-b-storybook-01.png",
+      "prompt": "docs/design/nature-retreat/nature-concept-b-storybook-01.prompt.txt"
+    }
+  ]
+}

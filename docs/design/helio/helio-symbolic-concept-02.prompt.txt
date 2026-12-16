@@ -1,0 +1,10 @@
+Edit ONLY the decorative solar-corona rays in the attached Helio design board.
+The owner likes the current direction and explicitly wants a controlled comparison, with every other element staying the same.
+
+On BOTH the light and dark clock bezels, make the existing outward-pointing corona rays a little shorter and more delicate:
+- shorten each ray's outward projection beyond the round bezel by approximately 25%;
+- make the ray shapes slightly slimmer, approximately 15%, with finer restrained tips;
+- preserve their original count, angular positions, attachment points, alternating rhythm, gold/bronze material and lighting;
+- retain a clearly recognizable solar crown, not merely a smooth ring.
+
+Strict preservation: keep the entire 1536x1024 board composition, screen positions and sizes, circular bezel diameter and thickness, hands and their positions, center hub, exactly four functional hour markers, every background/cloud/star, all typography, all numbers and text, all icons/buttons, maps, colors, shadows and spacing unchanged. Keep the current labels HELIO, LIGHT and DARK exactly as they are. Do not redraw or reinterpret the UI. Do not add a comparison collage, new labels, new motifs, minute marks or extra rings. Treat everything outside the decorative ray shapes as locked. The light and dark versions must receive the same measured refinement. Output the same complete board with only this subtle ray edit.

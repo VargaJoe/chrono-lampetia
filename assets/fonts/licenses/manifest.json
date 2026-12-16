@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "families": [
+    {
+      "family": "Fraunces",
+      "license": "OFL-1.1",
+      "license_file": "Fraunces-OFL.txt",
+      "license_source": "https://raw.githubusercontent.com/undercasetype/Fraunces/master/OFL.txt",
+      "reviewed": "2026-10-29",
+      "evidence": "Bundled font name table identifies this family and OFL 1.1; official family repository corroborates license. Exact original download URL was not recorded.",
+      "fonts": [
+        {
+          "asset": "assets/fonts/Fraunces-VF.ttf",
+          "sha256": "177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb"
+        }
+      ],
+      "license_sha256_lf": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b"
+    },
+    {
+      "family": "Figtree",
+      "license": "OFL-1.1",
+      "license_file": "Figtree-OFL.txt",
+      "license_source": "https://raw.githubusercontent.com/erikdkennedy/figtree/master/OFL.txt",
+      "reviewed": "2026-10-29",
+      "evidence": "Bundled font name table identifies this family and OFL 1.1; official family repository corroborates license. Exact original download URL was not recorded.",
+      "fonts": [
+        {
+          "asset": "assets/fonts/Figtree-Regular.ttf",
+          "sha256": "448d74e778cc9774db27bd86cf451bba982b2e4dc348f610390eb6e3439cf6ca"
+        },
+        {
+          "asset": "assets/fonts/Figtree-Medium.ttf",
+          "sha256": "358a4de79ae6c3fd7c6a54fcd778c1101ba376af75b8463e715df6988387bc19"
+        }
+      ],
+      "license_sha256_lf": "140d37233e7f3ce7313798befa9600893bcceaf41a55fa0fa5ad52f7f657a268"
+    },
+    {
+      "family": "IBMPlexMono",
+      "license": "OFL-1.1",
+      "license_file": "IBMPlexMono-OFL.txt",
+      "license_source": "https://raw.githubusercontent.com/IBM/plex/master/LICENSE.txt",
+      "reviewed": "2026-10-29",
+      "evidence": "Bundled font name table identifies this family and OFL 1.1; official family repository corroborates license. Exact original download URL was not recorded.",
+      "fonts": [
+        {
+          "asset": "assets/fonts/IBMPlexMono-Regular.ttf",
+          "sha256": "fe11304a5fe956d5744e9b6a246cc83d90425245e75a62230044966ca96a7f50"
+        },
+        {
+          "asset": "assets/fonts/IBMPlexMono-Medium.ttf",
+          "sha256": "0bede3debdea8488bbb927f8f0650d915073209734a67fe8cd5a3320b572511c"
+        }
+      ],
+      "license_sha256_lf": "37784b44044a4ffd9256702b7c0982c37e5c8887ba90c6dca0479aea93dc898d"
+    },
+    {
+      "family": "ChronoNeon",
+      "license": "OFL-1.1",
+      "license_file": "ChronoNeon-OFL.txt",
+      "license_source": "tool/build_chrono_neon_font.py",
+      "reviewed": "2026-11-06",
+      "evidence": "Original project-owned coordinate-built vector geometry; no existing font outlines or proprietary font data. See assets/fonts/README.md.",
+      "fonts": [
+        {
+          "asset": "assets/fonts/ChronoNeon.ttf",
+          "sha256": "145a2fbb6eacd9173c828bb1bc82fa8e03edd51c702b04df499d2364e3272fa2"
+        }
+      ],
+      "license_sha256_lf": "73fd6a0edf1c9a466dbcddfdca5087e779a615c14333e315a93a318a9e5ba2d8"
+    }
+  ],
+  "license_hash_normalization": "CRLF-to-LF only"
+}

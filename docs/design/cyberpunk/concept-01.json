@@ -1,0 +1,8 @@
+{
+  "status": "review_concept_not_implemented",
+  "tool": "built-in image_gen",
+  "image": "docs/design/cyberpunk/cyberpunk-concept-01.png",
+  "prompt": "docs/design/cyberpunk/cyberpunk-concept-01.prompt.txt",
+  "reference": "docs/images/cyberpunk/current-night.png",
+  "scope": "One nocturnal clock appearance proposal; existing neon city mood preserved. No time-of-day relighting or geometry-lock experiment."
+}

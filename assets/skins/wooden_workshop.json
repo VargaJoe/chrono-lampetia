@@ -1,0 +1,80 @@
+{  "id": "wooden_workshop",
+  "name": "Wooden Workshop",
+  "description": "Warm wood tones with carved textures",
+  "author": "Solar Time Team",
+  "version": "1.0.0",
+  "enabled": false,  "defaultClockFace": "allHours",
+  "availableClockFaces": [
+    "handsOnly",
+    "quarterTicks",
+    "allTicks",
+    "quarterNumbers",
+    "quarterHours",
+    "allHours",
+    "branded"
+  ],
+  "lightColors": {
+    "primary": "#5B3A29",
+    "secondary": "#D9A066",
+    "background": "#F5EFE6",
+    "surface": "#FFFFFF",
+    "onPrimary": "#FFFFFF",
+    "onSecondary": "#000000",
+    "onBackground": "#5B3A29",
+    "onSurface": "#5B3A29",
+    "accent": "#7B8F47",
+    "error": "#D32F2F"
+  },
+  "darkColors": {
+    "primary": "#D9A066",
+    "secondary": "#5B3A29",
+    "background": "#2D1810",
+    "surface": "#3D2818",
+    "onPrimary": "#000000",
+    "onSecondary": "#FFFFFF",
+    "onBackground": "#F5EFE6",
+    "onSurface": "#F5EFE6",
+    "accent": "#9BAF5A",
+    "error": "#EF5350"
+  },
+  "typography": {
+    "fontFamily": "Merriweather",
+    "displayFontFamily": "Open Sans",
+    "headingWeight": 700,
+    "bodyWeight": 400
+  },
+  "clockTheme": {
+    "light": {
+      "analogClockFace": "#FFFFFF",
+      "analogClockBorder": "#5B3A29",
+      "analogClockBorderWidth": 8.0,
+      "analogHourHand": "#5B3A29",
+      "analogMinuteHand": "#5B3A29",
+      "analogSecondHand": "#7B8F47",
+      "analogClockNumbers": "#5B3A29",
+      "analogClockTicks": "#D9A066",
+      "digitalBackground": "#F5EFE6",
+      "digitalForeground": "#5B3A29",
+      "digitalBorder": "#D9A066",
+      "solarTimeBackground": "#7B8F47",
+      "solarTimeForeground": "#FFFFFF",
+      "solarTimeAccent": "#D9A066"
+    },
+    "dark": {
+      "analogClockFace": "#3D2818",
+      "analogClockBorder": "#D9A066",
+      "analogClockBorderWidth": 8.0,
+      "analogHourHand": "#F5EFE6",
+      "analogMinuteHand": "#F5EFE6",
+      "analogSecondHand": "#9BAF5A",
+      "analogClockNumbers": "#F5EFE6",
+      "analogClockTicks": "#D9A066",
+      "digitalBackground": "#5B3A29",
+      "digitalForeground": "#F5EFE6",
+      "digitalBorder": "#D9A066",
+      "solarTimeBackground": "#7B8F47",
+      "solarTimeForeground": "#FFFFFF",
+      "solarTimeAccent": "#D9A066"
+    }
+  }
+}

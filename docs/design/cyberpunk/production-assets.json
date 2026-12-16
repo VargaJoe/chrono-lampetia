@@ -1,0 +1,23 @@
+{
+  "status": "approved-concept-03-implementation",
+  "approved_concept": "docs/design/cyberpunk/cyberpunk-concept-03-slim.png",
+  "bezel": {
+    "path": "assets/images/cyberpunk/modular_bezel.png",
+    "sha256": "24a9d758d62556cae1b14413dbad08cac6b782bdf0116882e706f4bb56813c6b",
+    "tool": "built-in image_gen",
+    "prompts": [
+      "docs/design/cyberpunk/production-bezel.prompt.txt",
+      "docs/design/cyberpunk/production-bezel-02.prompt.txt"
+    ],
+    "notes": "Second generation used. Transparent center; no baked hands, time or functional indices. First draft discarded as too thick."
+  },
+  "hands": "Native shared ClockPainter cybernetic style; hour/minute/seconds rotate independently around the same center. No animated dismantling feature.",
+  "type": "Original vector ChronoNeon, built by tool/build_chrono_neon_font.py; source/font license and hashes in assets/fonts.",
+  "background": {
+    "path": "assets/images/cyberpunk/atmosphere_night.png",
+    "sha256": "bfa2599f6ba7b1cc71c8ec571acd98326a74627e8128a8caf948503c03167ec3",
+    "notes": "Existing background and four atmosphere references preserved. No fixedScene or relighting."
+  },
+  "evidence": "build/skin-review/cyberpunk-neon; retained production screenshots in docs/images/cyberpunk",
+  "boundaries": "One-skin local implementation. All eight functional face IDs and four widget layouts preserved; combined/native physical acceptance remains later."
+}

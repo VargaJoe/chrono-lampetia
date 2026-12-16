@@ -1,0 +1,94 @@
+# Default ignored files
+
+# Compiled output
+/dist
+/out
+/build
+/target
+/artifacts
+/.netlify
+/website/dist
+/website/__pycache__
+/tool/__pycache__
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# Dependencies
+/node_modules
+/vendor
+
+# IDEs and editors
+.idea/
+*.iml
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Dart and Flutter tool directory
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies 
+
+# Device evidence, personal test logs and review drafts belong under build/.
+/docs/local/
+/docs/*-phone-*.md
+/docs/*-validation.md
+/docs/*_validation.md
+/docs/*_acceptance.md
+/docs/images/m2/native_windows_*
+/docs/pr*_code_review.md
+/docs/pre-release-skin-review.md
+/docs/skin*startup*performance*.md
+/docs/clock-sync-english-*.md
+/docs/images/skin-performance-*/
+/docs/images/skin-review/
+/docs/design/cody/**/*.md
+/docs/design/community-examples-*/README.md
+/docs/design/community-examples-*/english-audit.md
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Log files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.netlify/
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Optional Files
+.history
+*.bak
+.github/*.md
+.vscode/
+assets/images/*
+!assets/images/helio/
+!assets/images/helio/**
+!assets/images/nature_retreat/
+!assets/images/nature_retreat/**
+!assets/images/metropolis/
+!assets/images/metropolis/**
+!assets/images/cyberpunk/
+!assets/images/cyberpunk/**

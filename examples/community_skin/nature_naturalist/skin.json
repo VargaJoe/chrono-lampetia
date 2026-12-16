@@ -1,0 +1,122 @@
+{
+  "id": "community.nature_naturalist",
+  "name": "Nature Naturalist",
+  "description": "Nature Naturalist: an independently importable reconstruction of the preserved alternative concept.",
+  "author": "Joe & Cody",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultClockFace": "framedQuarterTicks",
+  "availableClockFaces": [
+    "handsOnly",
+    "frameAndHands",
+    "quarterTicks",
+    "allTicks",
+    "framedQuarterTicks",
+    "framedAllTicks",
+    "quarterNumbers",
+    "allHours"
+  ],
+  "lightColors": {
+    "primary": "#4E6650",
+    "secondary": "#B8C5A1",
+    "background": "#E8EBD8",
+    "surface": "#F5F0DA",
+    "onPrimary": "#F8F3DC",
+    "onSecondary": "#263D31",
+    "onBackground": "#263D31",
+    "onSurface": "#263D31",
+    "accent": "#A67B44",
+    "error": "#963E2F"
+  },
+  "darkColors": {
+    "primary": "#BCD5AE",
+    "secondary": "#6D916A",
+    "background": "#0F2927",
+    "surface": "#183D35",
+    "onPrimary": "#102B24",
+    "onSecondary": "#F4EFD7",
+    "onBackground": "#F4EFD7",
+    "onSurface": "#F4EFD7",
+    "accent": "#D7BF8F",
+    "error": "#E7A083"
+  },
+  "typography": {
+    "fontFamily": "Figtree",
+    "displayFontFamily": "Fraunces",
+    "headingWeight": 400,
+    "bodyWeight": 400
+  },
+  "clockTheme": {
+    "light": {
+      "analogClockFace": "#00FFFFFF",
+      "analogClockBorder": "#00FFFFFF",
+      "analogClockBorderWidth": 0,
+      "analogHourHand": "#D8BC8B",
+      "analogMinuteHand": "#E8D6AE",
+      "analogSecondHand": "#CBD6B1",
+      "analogClockNumbers": "#F7F2D8",
+      "analogClockTicks": "#E7E0C5",
+      "digitalBackground": "#00FFFFFF",
+      "digitalForeground": "#F6F0D8",
+      "digitalBorder": "#00FFFFFF",
+      "solarTimeBackground": "#00FFFFFF",
+      "solarTimeForeground": "#F6F0D8",
+      "solarTimeAccent": "#F6F0D8"
+    },
+    "dark": {
+      "analogClockFace": "#00FFFFFF",
+      "analogClockBorder": "#00FFFFFF",
+      "analogClockBorderWidth": 0,
+      "analogHourHand": "#DACEAE",
+      "analogMinuteHand": "#E8D6AE",
+      "analogSecondHand": "#CBD6B1",
+      "analogClockNumbers": "#F4F0D9",
+      "analogClockTicks": "#E7E0C5",
+      "digitalBackground": "#00FFFFFF",
+      "digitalForeground": "#F6F0D8",
+      "digitalBorder": "#00FFFFFF",
+      "solarTimeBackground": "#00FFFFFF",
+      "solarTimeForeground": "#F6F0D8",
+      "solarTimeAccent": "#F6F0D8"
+    }
+  },
+  "atmosphere": {
+    "dawn": "assets/day.png",
+    "noon": "assets/day.png",
+    "dusk": "assets/night.png",
+    "night": "assets/night.png"
+  },
+  "effects": {
+    "clockFaceTransparent": true,
+    "glassBlurSigma": 18,
+    "glassTintLight": "#48F7F1E3",
+    "glassTintDark": "#38243828",
+    "glassRadius": 24,
+    "handStyle": "botanical",
+    "bezelReplacesBorder": true,
+    "glowMaxOpacity": 0,
+    "outlinedReadouts": false,
+    "offsetBadge": false,
+    "neonDisplay": false,
+    "widgetTransparent": {
+      "digitalFill": "#345747",
+      "captionFill": "#62482F",
+      "dualSilhouette": true,
+      "handOutline": true,
+      "hourHandFill": "#E7CF9A",
+      "minuteHandFill": "#F0E2BA",
+      "secondHandFill": "#D9D9A1"
+    }
+  },
+  "components": {
+    "bezelImage": "assets/bezel.png",
+    "overlayImage": null,
+    "hourHandImage": "assets/hand_hour.png",
+    "minuteHandImage": "assets/hand_minute.png",
+    "secondHandImage": "assets/hand_second.png",
+    "centerHubImage": "assets/center_hub.png",
+    "tickImage": null,
+    "faceMask": "transparent",
+    "markingsRadius": 0.7
+  }
+}

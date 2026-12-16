@@ -1,0 +1,35 @@
+{
+  "status": "owner_review_pending_not_implemented",
+  "tool": "built-in image_gen",
+  "image": "docs/design/cyberpunk/cyberpunk-concept-02-modular.png",
+  "prompt": "docs/design/cyberpunk/cyberpunk-concept-02-modular.prompt.txt",
+  "supersedes": "cyberpunk-concept-01.png: owner found the smooth watch and ordinary mono typography insufficiently cyberpunk",
+  "direction": "Serviceable cybernetic modules: replaceable armour sectors, connectors, visible joints and articulated hands; sign-like angular typography.",
+  "typography_options": {
+    "A": "Chamfered angular stencil with intentional cuts; used in main app proposal",
+    "B": "Luminous horizontal neon-slat treatment inspired by provided signage"
+  },
+  "reference_roles": [
+    {
+      "path": "docs/images/cyberpunk/current-night.png",
+      "role": "existing app layout and approved background mood"
+    },
+    {
+      "path": "assets/images/cyberpunk/bezel.png",
+      "role": "earlier modular mechanical construction"
+    },
+    {
+      "path": "build/skin-review/references/cyberpunk/neon-signage-01.png",
+      "role": "owner signage typography reference"
+    },
+    {
+      "path": "build/skin-review/references/cyberpunk/neon-signage-03.png",
+      "role": "owner neon lettering and light-quality reference"
+    },
+    {
+      "path": "build/skin-review/references/cyberpunk/cyberware-modules-04.png",
+      "role": "owner cyberware construction reference"
+    }
+  ],
+  "scope": "Design board only. Existing app skin, production background and font assets are unchanged. External owner references are workspace-local review inputs, not shipped assets."
+}

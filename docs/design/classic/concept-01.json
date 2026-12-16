@@ -1,0 +1,24 @@
+{
+  "status": "owner-approved-A-implemented-B-community-package",
+  "renderer": "native Flutter/Canvas; no raster generation or production skin edits",
+  "source": "tool/capture_classic_review_test.dart",
+  "comparison": "docs/design/classic/concept-01-comparison.png",
+  "baseline": "docs/design/classic/current-pair.png",
+  "baseline_font_boundary": "Current Windows baseline explicitly loads the system Georgia font for this capture only; Georgia is not bundled in the app, so Android fallback is platform-dependent. No system font was copied or shipped.",
+  "A": "Cobalt Porcelain: white enamel, thin cool-metal/cobalt rim, Arabic numerals, blue lancet hands, bundled Fraunces 420 + Figtree. Recommended to preserve Classic blue identity.",
+  "B": "Ivory and Brass: warm ivory, slim brass rim, Roman numerals, blued eyelet hands, same bundled type hierarchy.",
+  "scope": "A is implemented in the built-in Classic; B is the actual community.ivory_brass package. Original concept/baseline images are preserved.",
+  "findings": [
+    "Current thick blue rim and outlined readouts dominate the plain dial.",
+    "Georgia is configured but not bundled; consolidate on actual portable bundled fonts after approval.",
+    "Current renderer defaults request outlined readouts/strong display weight; use configured real font axes to get finer ink.",
+    "No scenic photo, relighting, or fixed-geometry background experiment is needed for Classic."
+  ],
+  "verification": "7 native render/capture cases passed; 8 PNGs retained including boards. No mobile access after completed update gate.",
+  "implementation": {
+    "Classic": "lib/src/core/theme/classic_skin.dart",
+    "geometry": "lib/src/features/clock/presentation/classic_clock_art.dart",
+    "community": "artifacts/skin-review/ivory-brass-1.0.0.solar-skin",
+    "community_sha256": "f4b4cf4ea37c7885e7cfbb2954c77e9afa297009f6f237eaa5942e624373a921"
+  }
+}

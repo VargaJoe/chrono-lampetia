@@ -1,0 +1,109 @@
+{
+  "id": "community.copper_dunes",
+  "name": "Copper Dunes",
+  "version": "1.0.0",
+  "author": "Solar Time community example",
+  "description": "Original geometric dunes, copper image hands and four skies. Artwork seed 7.",
+  "enabled": true,
+  "defaultClockFace": "framedQuarterTicks",
+  "availableClockFaces": [
+    "quarterTicks",
+    "allTicks",
+    "framedQuarterTicks",
+    "quarterNumbers",
+    "allHours"
+  ],
+  "lightColors": {
+    "primary": "#D4F587",
+    "secondary": "#A8C8C5",
+    "background": "#13252F",
+    "surface": "#20333C",
+    "onPrimary": "#15242B",
+    "onSecondary": "#15242B",
+    "onBackground": "#FFF2DA",
+    "onSurface": "#FFF2DA",
+    "accent": "#D4F587",
+    "error": "#FFB4AB"
+  },
+  "darkColors": {
+    "primary": "#D4F587",
+    "secondary": "#A8C8C5",
+    "background": "#13252F",
+    "surface": "#20333C",
+    "onPrimary": "#15242B",
+    "onSecondary": "#15242B",
+    "onBackground": "#FFF2DA",
+    "onSurface": "#FFF2DA",
+    "accent": "#D4F587",
+    "error": "#FFB4AB"
+  },
+  "typography": {
+    "fontFamily": "Figtree",
+    "displayFontFamily": "Fraunces",
+    "headingWeight": 600,
+    "bodyWeight": 400
+  },
+  "clockTheme": {
+    "light": {
+      "analogClockFace": "#00000000",
+      "analogClockBorder": "#D4F587",
+      "analogClockBorderWidth": 2,
+      "analogHourHand": "#D4F587",
+      "analogMinuteHand": "#FFF2DA",
+      "analogSecondHand": "#D4F587",
+      "analogClockNumbers": "#FFF2DA",
+      "analogClockTicks": "#FFF2DA",
+      "digitalBackground": "#00000000",
+      "digitalForeground": "#FFF2DA",
+      "digitalBorder": "#00000000",
+      "solarTimeBackground": "#00000000",
+      "solarTimeForeground": "#FFF2DA",
+      "solarTimeAccent": "#D4F587"
+    },
+    "dark": {
+      "analogClockFace": "#00000000",
+      "analogClockBorder": "#D4F587",
+      "analogClockBorderWidth": 2,
+      "analogHourHand": "#D4F587",
+      "analogMinuteHand": "#FFF2DA",
+      "analogSecondHand": "#D4F587",
+      "analogClockNumbers": "#FFF2DA",
+      "analogClockTicks": "#FFF2DA",
+      "digitalBackground": "#00000000",
+      "digitalForeground": "#FFF2DA",
+      "digitalBorder": "#00000000",
+      "solarTimeBackground": "#00000000",
+      "solarTimeForeground": "#FFF2DA",
+      "solarTimeAccent": "#D4F587"
+    }
+  },
+  "atmosphere": {
+    "dawn": "assets/dawn.png",
+    "noon": "assets/noon.png",
+    "dusk": "assets/dusk.png",
+    "night": "assets/night.png"
+  },
+  "components": {
+    "bezelImage": "assets/bezel.png",
+    "hourHandImage": "assets/hour.png",
+    "minuteHandImage": "assets/minute.png",
+    "secondHandImage": "assets/second.png",
+    "centerHubImage": "assets/hub.png",
+    "tickImage": "assets/tick.png",
+    "faceMask": "transparent",
+    "markingsRadius": 0.8
+  },
+  "effects": {
+    "clockFaceTransparent": true,
+    "handStyle": "image",
+    "glassBlurSigma": 8,
+    "glassRadius": 20,
+    "glassTintLight": "#D920333C",
+    "glassTintDark": "#D920333C",
+    "widgetTransparent": {
+      "digitalFill": "#FFF2DA",
+      "captionFill": "#D4F587",
+      "dualSilhouette": true
+    }
+  }
+}

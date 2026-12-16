@@ -1,0 +1,58 @@
+[
+  {
+    "id": "helio_sunburst_bezel",
+    "target": "examples/community_skin/helio_sunburst/assets/bezel.png",
+    "generated_filename": "exec-b8b8593c-7486-4d57-85dd-d4faf88ccd59.png",
+    "discarded": true,
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "nature_naturalist_bezel",
+    "target": "examples/community_skin/nature_naturalist/assets/bezel.png",
+    "generated_filename": "exec-ae674634-0046-4adc-b2cf-526b45e7faa7.png",
+    "discarded": false,
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "helio_sunburst_bezel_fit",
+    "target": "examples/community_skin/helio_sunburst/assets/bezel.png",
+    "generated_filename": "exec-fbe2b83b-3d5d-40b4-a975-4d4bb4514993.png",
+    "discarded": false,
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "cyberware_heavy_bezel",
+    "target": "examples/community_skin/cyberware_stencil/assets/bezel.png",
+    "generated_filename": "exec-648f7076-5349-40f2-b890-7f8740dbb89d.png",
+    "discarded": false,
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "nature_naturalist_day",
+    "target": "examples/community_skin/nature_naturalist/assets/day.png",
+    "generated_filename": "exec-0e381650-9f61-4d97-b348-e620441af558.png",
+    "discarded": false,
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "nature_naturalist_night",
+    "target": "examples/community_skin/nature_naturalist/assets/night.png",
+    "generated_filename": "exec-647b8130-2492-49d6-aafc-734e3824600c.png",
+    "discarded": false,
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "urban_precision_day",
+    "target": "examples/community_skin/urban_precision/assets/day.png",
+    "generated_filename": "exec-7ee438a7-715e-4812-a262-89b594290601.png",
+    "discarded": false,
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "urban_precision_night",
+    "target": "examples/community_skin/urban_precision/assets/night.png",
+    "generated_filename": "exec-4a77f1f9-0ad9-408d-92e1-7d3c0b889ed1.png",
+    "discarded": false,
+    "tool": "built-in image_gen"
+  }
+]

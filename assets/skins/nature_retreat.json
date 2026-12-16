@@ -1,0 +1,121 @@
+{
+  "id": "nature_retreat",
+  "name": "Nature Retreat",
+  "description": "Storybook forest light, an ivy wreath, and pale wooden leaf hands.",
+  "author": "Joe & Cody",
+  "version": "2.1.0",
+  "enabled": true,
+  "defaultClockFace": "framedQuarterTicks",
+  "availableClockFaces": [
+    "handsOnly",
+    "frameAndHands",
+    "quarterTicks",
+    "allTicks",
+    "framedQuarterTicks",
+    "framedAllTicks",
+    "quarterNumbers",
+    "allHours"
+  ],
+  "lightColors": {
+    "primary": "#4E6650",
+    "secondary": "#B8C5A1",
+    "background": "#E8EBD8",
+    "surface": "#F5F0DA",
+    "onPrimary": "#F8F3DC",
+    "onSecondary": "#263D31",
+    "onBackground": "#263D31",
+    "onSurface": "#263D31",
+    "accent": "#A67B44",
+    "error": "#963E2F"
+  },
+  "darkColors": {
+    "primary": "#BCD5AE",
+    "secondary": "#6D916A",
+    "background": "#0F2927",
+    "surface": "#183D35",
+    "onPrimary": "#102B24",
+    "onSecondary": "#F4EFD7",
+    "onBackground": "#F4EFD7",
+    "onSurface": "#F4EFD7",
+    "accent": "#D7BF8F",
+    "error": "#E7A083"
+  },
+  "typography": {
+    "fontFamily": "Figtree",
+    "displayFontFamily": "Fraunces",
+    "headingWeight": 400,
+    "bodyWeight": 400
+  },
+  "clockTheme": {
+    "light": {
+      "analogClockFace": "#00FFFFFF",
+      "analogClockBorder": "#00FFFFFF",
+      "analogClockBorderWidth": 0.0,
+      "analogHourHand": "#DCC69F",
+      "analogMinuteHand": "#E7D8B7",
+      "analogSecondHand": "#D8D4A0",
+      "analogClockNumbers": "#F7F2D8",
+      "analogClockTicks": "#E5DCB8",
+      "digitalBackground": "#00FFFFFF",
+      "digitalForeground": "#F7F2D8",
+      "digitalBorder": "#00FFFFFF",
+      "solarTimeBackground": "#00FFFFFF",
+      "solarTimeForeground": "#F7F2D8",
+      "solarTimeAccent": "#F7F2D8"
+    },
+    "dark": {
+      "analogClockFace": "#00FFFFFF",
+      "analogClockBorder": "#00FFFFFF",
+      "analogClockBorderWidth": 0.0,
+      "analogHourHand": "#E4D7AE",
+      "analogMinuteHand": "#EDE6CA",
+      "analogSecondHand": "#C5D3AA",
+      "analogClockNumbers": "#F4F0D9",
+      "analogClockTicks": "#DDE5BE",
+      "digitalBackground": "#00FFFFFF",
+      "digitalForeground": "#F4F0D9",
+      "digitalBorder": "#00FFFFFF",
+      "solarTimeBackground": "#00FFFFFF",
+      "solarTimeForeground": "#F4F0D9",
+      "solarTimeAccent": "#F4F0D9"
+    }
+  },
+  "atmosphere": {
+    "dawn": "assets/images/nature_retreat/storybook_dawn.png",
+    "noon": "assets/images/nature_retreat/storybook_noon.png",
+    "dusk": "assets/images/nature_retreat/storybook_dusk.png",
+    "night": "assets/images/nature_retreat/storybook_night.png"
+  },
+  "effects": {
+    "clockFaceTransparent": true,
+    "glassBlurSigma": 18,
+    "glassTintLight": "#48F7F1E3",
+    "glassTintDark": "#38243828",
+    "glassRadius": 24,
+    "handStyle": "botanical",
+    "bezelReplacesBorder": true,
+    "glowMaxOpacity": 0,
+    "outlinedReadouts": false,
+    "offsetBadge": false,
+    "widgetTransparent": {
+      "digitalFill": "#345747",
+      "captionFill": "#62482F",
+      "dualSilhouette": true,
+      "handOutline": true,
+      "hourHandFill": "#E7CF9A",
+      "minuteHandFill": "#F0E2BA",
+      "secondHandFill": "#D9D9A1"
+    }
+  },
+  "components": {
+    "bezelImage": "assets/images/nature_retreat/storybook_bezel.png",
+    "overlayImage": null,
+    "hourHandImage": null,
+    "minuteHandImage": null,
+    "secondHandImage": null,
+    "centerHubImage": null,
+    "tickImage": null,
+    "faceMask": "transparent",
+    "markingsRadius": 0.86
+  }
+}

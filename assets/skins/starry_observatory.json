@@ -1,0 +1,80 @@
+{  "id": "starry_observatory",
+  "name": "Starry Observatory",
+  "description": "Dark space theme with cosmic colors",
+  "author": "Solar Time Team",
+  "version": "1.0.0",
+  "enabled": false,  "defaultClockFace": "quarterHours",
+  "availableClockFaces": [
+    "handsOnly",
+    "quarterTicks",
+    "allTicks",
+    "quarterNumbers",
+    "quarterHours",
+    "allHours",
+    "branded"
+  ],
+  "lightColors": {
+    "primary": "#3B0A52",
+    "secondary": "#EAEAEA",
+    "background": "#F5F5F5",
+    "surface": "#FFFFFF",
+    "onPrimary": "#FFFFFF",
+    "onSecondary": "#000000",
+    "onBackground": "#0A1F44",
+    "onSurface": "#0A1F44",
+    "accent": "#FFD866",
+    "error": "#D32F2F"
+  },
+  "darkColors": {
+    "primary": "#EAEAEA",
+    "secondary": "#3B0A52",
+    "background": "#0A1F44",
+    "surface": "#1A2F54",
+    "onPrimary": "#0A1F44",
+    "onSecondary": "#EAEAEA",
+    "onBackground": "#EAEAEA",
+    "onSurface": "#EAEAEA",
+    "accent": "#FFD866",
+    "error": "#EF5350"
+  },
+  "typography": {
+    "fontFamily": "Space Mono",
+    "displayFontFamily": "Lato",
+    "headingWeight": 700,
+    "bodyWeight": 400
+  },
+  "clockTheme": {
+    "light": {
+      "analogClockFace": "#FFFFFF",
+      "analogClockBorder": "#3B0A52",
+      "analogClockBorderWidth": 6.0,
+      "analogHourHand": "#0A1F44",
+      "analogMinuteHand": "#0A1F44",
+      "analogSecondHand": "#FFD866",
+      "analogClockNumbers": "#3B0A52",
+      "analogClockTicks": "#EAEAEA",
+      "digitalBackground": "#F5F5F5",
+      "digitalForeground": "#3B0A52",
+      "digitalBorder": "#EAEAEA",
+      "solarTimeBackground": "#3B0A52",
+      "solarTimeForeground": "#FFFFFF",
+      "solarTimeAccent": "#FFD866"
+    },
+    "dark": {
+      "analogClockFace": "#0A1F44",
+      "analogClockBorder": "#FFD866",
+      "analogClockBorderWidth": 6.0,
+      "analogHourHand": "#EAEAEA",
+      "analogMinuteHand": "#EAEAEA",
+      "analogSecondHand": "#FFD866",
+      "analogClockNumbers": "#EAEAEA",
+      "analogClockTicks": "#1A2F54",
+      "digitalBackground": "#1A2F54",
+      "digitalForeground": "#EAEAEA",
+      "digitalBorder": "#FFD866",
+      "solarTimeBackground": "#3B0A52",
+      "solarTimeForeground": "#EAEAEA",
+      "solarTimeAccent": "#FFD866"
+    }
+  }
+}

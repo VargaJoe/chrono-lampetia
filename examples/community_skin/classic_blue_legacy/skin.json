@@ -1,0 +1,87 @@
+{
+  "id": "community.classic_blue_legacy",
+  "name": "Classic Blue Legacy",
+  "author": "VargaJoe",
+  "version": "1.0.0",
+  "description": "Former blue/white and charcoal Classic clock palettes with a 4px frame and standard plain hands.",
+  "enabled": true,
+  "defaultClockFace": "framedQuarterTicks",
+  "availableClockFaces": [
+    "handsOnly",
+    "frameAndHands",
+    "quarterTicks",
+    "allTicks",
+    "framedQuarterTicks",
+    "framedAllTicks",
+    "quarterNumbers",
+    "allHours"
+  ],
+  "lightColors": {
+    "primary": "#1976D2",
+    "secondary": "#BDBDBD",
+    "background": "#FAFAFA",
+    "surface": "#FFFFFF",
+    "onPrimary": "#FFFFFF",
+    "onSecondary": "#000000",
+    "onBackground": "#000000",
+    "onSurface": "#000000",
+    "accent": "#1976D2",
+    "error": "#D32F2F"
+  },
+  "darkColors": {
+    "primary": "#90CAF9",
+    "secondary": "#616161",
+    "background": "#121212",
+    "surface": "#1E1E1E",
+    "onPrimary": "#000000",
+    "onSecondary": "#FFFFFF",
+    "onBackground": "#FFFFFF",
+    "onSurface": "#FFFFFF",
+    "accent": "#90CAF9",
+    "error": "#EF5350"
+  },
+  "typography": {
+    "fontFamily": "Fraunces",
+    "displayFontFamily": "Fraunces",
+    "headingWeight": 700,
+    "bodyWeight": 400
+  },
+  "clockTheme": {
+    "light": {
+      "analogClockFace": "#FFFFFF",
+      "analogClockBorder": "#1976D2",
+      "analogHourHand": "#333333",
+      "analogMinuteHand": "#333333",
+      "analogSecondHand": "#1976D2",
+      "analogClockNumbers": "#333333",
+      "analogClockTicks": "#666666",
+      "digitalBackground": "#F5F5F5",
+      "digitalForeground": "#333333",
+      "digitalBorder": "#1976D2",
+      "solarTimeBackground": "#1976D2",
+      "solarTimeForeground": "#FFFFFF",
+      "solarTimeAccent": "#1976D2",
+      "analogClockBorderWidth": 4.0
+    },
+    "dark": {
+      "analogClockFace": "#1E1E1E",
+      "analogClockBorder": "#90CAF9",
+      "analogHourHand": "#E0E0E0",
+      "analogMinuteHand": "#E0E0E0",
+      "analogSecondHand": "#4A90E2",
+      "analogClockNumbers": "#E0E0E0",
+      "analogClockTicks": "#666666",
+      "digitalBackground": "#2D2D2D",
+      "digitalForeground": "#E0E0E0",
+      "digitalBorder": "#90CAF9",
+      "solarTimeBackground": "#4A90E2",
+      "solarTimeForeground": "#FFFFFF",
+      "solarTimeAccent": "#90CAF9",
+      "analogClockBorderWidth": 4.0
+    }
+  },
+  "effects": {
+    "handStyle": "standard",
+    "solidBackground": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "status": "B_selected_A_preserved_for_future_community_skin",
+  "tool": "built-in image_gen",
+  "input_roles": {
+    "docs/images/metropolis/current-day.png": "current production daylight layout reference",
+    "docs/images/metropolis/current-night.png": "current production night layout reference"
+  },
+  "variants": [
+    {
+      "id": "metropolis-concept-a-urban-precision-01",
+      "image": "docs/design/metropolis/metropolis-concept-a-urban-precision-01.png",
+      "prompt": "docs/design/metropolis/metropolis-concept-a-urban-precision-01.prompt.txt"
+    },
+    {
+      "id": "metropolis-concept-b-art-deco-01",
+      "image": "docs/design/metropolis/metropolis-concept-b-art-deco-01.png",
+      "prompt": "docs/design/metropolis/metropolis-concept-b-art-deco-01.prompt.txt"
+    }
+  ],
+  "selected": "metropolis-concept-b-art-deco-01",
+  "community_foundation": "community-urban-precision/README.md"
+}

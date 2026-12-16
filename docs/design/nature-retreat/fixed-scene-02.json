@@ -1,0 +1,20 @@
+{
+  "status": "rejected_inactive",
+  "selected_concept": "nature-concept-b-storybook-01.png",
+  "master": {
+    "path": "assets/images/nature_retreat/storybook_noon.png",
+    "width": 1024,
+    "height": 1536,
+    "sha256": "02d1f0e1e25fdb4ef8e4590992e74c1362f976207539bff262d0e6cf241e1f49"
+  },
+  "lighting_profile": "woodland",
+  "configuration": "assets/skins/nature_retreat.json",
+  "renderer": "lib/src/core/theme/fixed_scene_lighting.dart",
+  "stops": [
+    "dawn",
+    "noon",
+    "dusk",
+    "night"
+  ],
+  "policy": "Owner abandoned geometry locking and runtime relighting; original separate storybook atmosphere images restored."
+}

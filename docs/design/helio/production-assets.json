@@ -1,0 +1,50 @@
+{
+  "created": "2026-11-06",
+  "generator": "built-in image_gen",
+  "owner_reference": "helio-symbolic-concept-02.png",
+  "prompts": "production-asset-prompts.json",
+  "assets": [
+    {
+      "path": "assets/images/helio/symbolic_bezel.png",
+      "sha256": "a683feeee265400be0e53b86f969957d5f65fcc4f524bdc4500c09c39db4624b",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/images/helio/symbolic_dawn.png",
+      "sha256": "6f9b0c0485fced660f486c2b8a92859cf79cbe44aa1fbaeadd04ce0045e54e44",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/images/helio/symbolic_dusk.png",
+      "sha256": "bd3fac9a4fd1a19d060731b042fa6a5acfb02fd9edfdfe506cb64d75dc7c8d00",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/images/helio/symbolic_night.png",
+      "sha256": "0f203aeab97753de8a82a9896e8c26593df8b2400da2b01ae34191718cf8c5c7",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/images/helio/symbolic_noon.png",
+      "sha256": "fe72f463da3713b591e3af6f18af23f4e75246d15e88bed76395d343568e377c",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGB"
+    }
+  ],
+  "native_components": {
+    "source": "lib/src/features/clock/presentation/analog_clock.dart",
+    "handStyle": "sculpted",
+    "description": "Procedural beveled hands and solar-disc hub; exact shared pivot and normal time-angle math. Not baked into bezel."
+  },
+  "usage": "assets/skins/helio.json; app, isolated preview, Today atmosphere and Android widget bitmap path",
+  "status": "integrated; 328 Flutter and 9 helper tests pass; Android/Windows debug builds pass"
+}

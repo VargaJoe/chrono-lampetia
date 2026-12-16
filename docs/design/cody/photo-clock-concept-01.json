@@ -1,0 +1,17 @@
+{
+  "status": "deferred-by-owner-keep-current-skin-logic",
+  "authoring_tool": "tool/capture_cody_photo_clock_test.dart",
+  "renderer": "production ClockPainter plus review-only composition",
+  "source_photo": "cody-and-poodle-photo-01.png",
+  "source_sha256": "48ce5477087e68cb569790512109e25de85067a9446d0457d8efe7b99b83866a",
+  "source_unchanged": true,
+  "source_crop": "none,full photo rectangle",
+  "files": {
+    "photo-clock-concept-01.png": "40036ff4fb82823af2bf0a666dd3990581d483ea1c50c2f3ac0a9eba88db37f9",
+    "photo-clock-analog-01.png": "b86e84ec476f008071e1ed55468646fc923ca5c75c726a50da7aeb4b8d04a339",
+    "photo-clock-digital-01.png": "35acdee5dd8829ad3d4aec5665b27dd3d0ceb239e1dbdcb714a3a406c783f942"
+  },
+  "runtime_changes": false,
+  "requires_future_shared_photo_layout": true,
+  "current_supported_example": "current-logic/README.md"
+}

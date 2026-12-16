@@ -1,0 +1,11 @@
+{
+  "status": "implemented-as-native-reconstruction-for-phone-review",
+  "title": "Cody órája — Gondolatműhely",
+  "tool": "image_gen",
+  "prompt": "cody-personal-concept-01.prompt.txt",
+  "image": "cody-personal-concept-01.png",
+  "sha256": "b3c03e2efb00654b9a6c23eb5761debdebe31e6327a1aa96b6f03ff7458a6efb",
+  "production_assets_changed": false,
+  "implementation": "examples/community_skin/cody_workshop",
+  "implementation_note": "Original concept board unchanged; native reconstruction uses existing skin schema/layout and remains for owner visual review."
+}

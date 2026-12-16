@@ -1,0 +1,108 @@
+{
+  "id": "community.helio_legacy",
+  "name": "Helio Legacy",
+  "description": "Solar time in the sky, with a copper meridian ring and Fraunces numerals.",
+  "author": "Iris",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultClockFace": "framedQuarterTicks",
+  "availableClockFaces": [
+    "handsOnly",
+    "frameAndHands",
+    "quarterTicks",
+    "allTicks",
+    "framedQuarterTicks",
+    "framedAllTicks",
+    "quarterNumbers",
+    "allHours"
+  ],
+  "lightColors": {
+    "primary": "#8A6A38",
+    "secondary": "#C4A46A",
+    "background": "#E7EEF4",
+    "surface": "#F7F1E3",
+    "onPrimary": "#F7F1E3",
+    "onSecondary": "#1C140C",
+    "onBackground": "#2A1A10",
+    "onSurface": "#2A1A10",
+    "accent": "#C4A46A",
+    "error": "#9B3B2A"
+  },
+  "darkColors": {
+    "primary": "#C4A46A",
+    "secondary": "#8A6A38",
+    "background": "#0B1524",
+    "surface": "#1A2435",
+    "onPrimary": "#0B1524",
+    "onSecondary": "#F3E6C8",
+    "onBackground": "#F3E6C8",
+    "onSurface": "#F3E6C8",
+    "accent": "#E0C078",
+    "error": "#E07A4A"
+  },
+  "typography": {
+    "fontFamily": "Figtree",
+    "displayFontFamily": "Fraunces",
+    "headingWeight": 600,
+    "bodyWeight": 400
+  },
+  "clockTheme": {
+    "light": {
+      "analogClockFace": "#00FFFFFF",
+      "analogClockBorder": "#C4A46A",
+      "analogClockBorderWidth": 2.0,
+      "analogHourHand": "#8A6A38",
+      "analogMinuteHand": "#4A453E",
+      "analogSecondHand": "#C4A46A",
+      "analogClockNumbers": "#2A1A10",
+      "analogClockTicks": "#8A6A38",
+      "digitalBackground": "#00FFFFFF",
+      "digitalForeground": "#2A1A10",
+      "digitalBorder": "#00FFFFFF",
+      "solarTimeBackground": "#00FFFFFF",
+      "solarTimeForeground": "#2A1A10",
+      "solarTimeAccent": "#8A6A38"
+    },
+    "dark": {
+      "analogClockFace": "#00FFFFFF",
+      "analogClockBorder": "#C4A46A",
+      "analogClockBorderWidth": 2.0,
+      "analogHourHand": "#E0C078",
+      "analogMinuteHand": "#F3E6C8",
+      "analogSecondHand": "#C4A46A",
+      "analogClockNumbers": "#F3E6C8",
+      "analogClockTicks": "#C4A46A",
+      "digitalBackground": "#00FFFFFF",
+      "digitalForeground": "#F3E6C8",
+      "digitalBorder": "#00FFFFFF",
+      "solarTimeBackground": "#00FFFFFF",
+      "solarTimeForeground": "#F3E6C8",
+      "solarTimeAccent": "#E0C078"
+    }
+  },
+  "atmosphere": {
+    "dawn": "assets/atmosphere_dawn.png",
+    "noon": "assets/atmosphere_noon.png",
+    "dusk": "assets/atmosphere_dusk.png",
+    "night": "assets/atmosphere_night.png"
+  },
+  "effects": {
+    "clockFaceTransparent": true,
+    "glassBlurSigma": 18,
+    "glassTintLight": "#48F7F1E3",
+    "glassTintDark": "#381A2435",
+    "glassRadius": 24,
+    "handStyle": "instrument",
+    "widgetTransparent": {
+      "digitalFill": "#8A6A38",
+      "captionFill": "#5C4520",
+      "dualSilhouette": true,
+      "handOutline": true,
+      "hourHandFill": "#E0C078",
+      "minuteHandFill": "#F3E6C8",
+      "secondHandFill": "#C4A46A",
+      "ringFill": "#C4A46A",
+      "tickFill": "#C4A46A"
+    }
+  }
+}
