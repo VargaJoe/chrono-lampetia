@@ -9,6 +9,7 @@ sources, release binaries, manifest paths and raw environment are never copied.
 from __future__ import annotations
 
 import argparse
+from contextlib import ExitStack
 import hashlib
 import html
 import ipaddress
@@ -17,7 +18,9 @@ import os
 from pathlib import Path
 import re
 import shutil
+import subprocess
 import sys
+import tempfile
 from urllib.parse import unquote, urlsplit
 import zipfile
 
@@ -25,11 +28,28 @@ SITE = Path(__file__).resolve().parent
 REPO = SITE.parent
 sys.path.insert(0, str(REPO))
 from tool.build_skin_creator import (
-    CreatorBuildError, PACKAGE_FILES, RECEIPT, compile_creator, lampetia_licenses, load_package,
+    CreatorBuildError, PACKAGE_FILES, RECEIPT, compile_creator, creator_inputs_sha256,
+    lampetia_licenses, load_package,
 )
 
-VERSION = "1.0.0-alpha.2+6"
-GITHUB_RELEASE = "https://github.com/VargaJoe/chrono-lampetia/releases/download/v1.0.0-alpha.2/"
+
+class BuildError(ValueError):
+    """Invalid release input; no output should be published."""
+
+
+def application_version(pubspec: Path) -> str:
+    versions = re.findall(r"^version:[ \t]*(\S+)", pubspec.read_text(encoding="utf-8"), re.M)
+    if len(versions) != 1 or not re.fullmatch(
+            r"[0-9]+\.[0-9]+\.[0-9]+(?:-[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*)?\+[0-9]+", versions[0]):
+        raise BuildError("Expected one explicit app version and build number in pubspec.yaml")
+    return versions[0]
+
+
+VERSION = application_version(REPO / "pubspec.yaml")
+RELEASE_VERSION = VERSION.split("+")[0]
+FLUTTER_VERSION = "3.32.1"
+FLUTTER_REVISION = "b25305a8832cfc6ba632a7f87ad455e319dccce8"
+GITHUB_RELEASE = f"https://github.com/VargaJoe/chrono-lampetia/releases/download/v{RELEASE_VERSION}/"
 PLATFORMS = ("android", "windows")
 RELEASE_NAME = "chrono-lampetia-" + VERSION.replace("+", "-build.")
 REQUIRED_DOWNLOADS = {
@@ -64,10 +84,6 @@ SEARCH_PATHS = ("/robots.txt", "/sitemap.xml")
 SEARCH_FILES = {lang + path for lang in PUBLIC_ORIGINS for path in SEARCH_PATHS}
 
 
-class BuildError(ValueError):
-    """Invalid release input; no output should be published."""
-
-
 def read_json(path: Path) -> dict:
     try:
         result = json.loads(path.read_text(encoding="utf-8"))
@@ -78,7 +94,7 @@ def read_json(path: Path) -> dict:
     return result
 
 
-def validate_url(value: object, platform: str | None = None) -> str | None:
+def validate_url(value: object, platform: str | None = None, *, filename: str | None = None) -> str | None:
     """Validate a public download URL, preserving its original MEGA fragment."""
     if value is None or value == "":
         return None
@@ -108,6 +124,8 @@ def validate_url(value: object, platform: str | None = None) -> str | None:
     # Match the original string so URL parsing cannot hide escapes, an explicit
     # port or empty query/fragment delimiters. Reserve this route on other hosts.
     if platform in REQUIRED_DOWNLOADS and value == GITHUB_RELEASE + REQUIRED_DOWNLOADS[platform]:
+        return value
+    if platform == "provenance" and filename and value == GITHUB_RELEASE + validate_filename(filename, platform):
         return value
     path = unquote(parsed.path)
     if "/releases/download/" in path.lower() or any(host == domain or host.endswith("." + domain) for domain in (
@@ -175,6 +193,8 @@ def load_downloads(manifest: Path, config: Path | None = None,
                    require_downloads: bool = False) -> list[dict]:
     env = os.environ if environ is None else environ
     data = read_json(manifest)
+    if manifest.resolve() == SITE / "downloads.pending.json" and data == {"artifacts": []}:
+        data["version"] = VERSION
     if data.get("version") != VERSION:
         raise BuildError(f"Manifest version must be {VERSION}")
     records = data.get("artifacts")
@@ -222,7 +242,7 @@ def load_downloads(manifest: Path, config: Path | None = None,
         if not isinstance(sha256, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", sha256):
             raise BuildError("Artifact SHA-256 must contain exactly 64 hexadecimal characters")
         # Validate the manifest URL even when configuration overrides it.
-        url = validate_url(record.get("url"), platform)
+        url = validate_url(record.get("url"), platform, filename=filename)
         if platform in supplied_urls:
             url = supplied_urls[platform]
         if artifact_dir is not None:
@@ -561,6 +581,9 @@ def build(output: Path, downloads: list[dict], origins: dict[str, str] | None = 
     content = read_json(SITE / "content.json")
     if set(content) != {"en", "hu"} or set(content["en"]) != set(content["hu"]):
         raise BuildError("EN and HU content must have matching complete keys")
+    for strings in content.values():
+        for key in ("hero_note", "downloads_body"):
+            strings[key] = strings[key].replace("{version}", VERSION)
     # Render and validate every source before changing the output.
     pages = {
         name: render_page(lang, content[lang], downloads, root=root, origins=origins, measurement=measurement,
@@ -615,29 +638,86 @@ def build(output: Path, downloads: list[dict], origins: dict[str, str] | None = 
     return output
 
 
-def main() -> int:
+def release_downloads(artifact_dir: Path | None = None) -> list[dict]:
+    """Select the app's exact release, independently of local preview overrides."""
+    manifest = SITE / "releases" / f"{RELEASE_VERSION}.json"
+    records = load_downloads(manifest, environ={}, artifact_dir=artifact_dir, require_downloads=True)
+    if any(record["url"] and record["url"] != GITHUB_RELEASE + record["filename"] for record in records):
+        raise BuildError("Release downloads must use the matching GitHub release")
+    source = next(record for record in records if record["platform"] == "source")
+    if source["creator_inputs_sha256"] != creator_inputs_sha256(REPO):
+        raise BuildError("Skin Studio inputs differ from the selected release source")
+    return records
+
+
+def sdk_matches(root: Path) -> bool:
+    if not (root / ".git").exists():
+        return False
+    result = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"],
+                            capture_output=True, text=True)
+    return result.returncode == 0 and result.stdout.strip() == FLUTTER_REVISION
+
+
+def compile_release_creator(output: Path, flutter: str | None) -> Path:
+    installed = shutil.which(flutter or "flutter")
+    if installed and sdk_matches(Path(installed).resolve().parent.parent):
+        return compile_creator(output, installed)
+    if flutter:
+        raise BuildError(f"Expected Flutter {FLUTTER_VERSION} at the supplied --flutter path")
+    # A clean machine needs no permanent SDK installation.
+    with tempfile.TemporaryDirectory(prefix="lampetia-flutter-") as directory:
+        subprocess.run(["git", "clone", "--quiet", "--depth", "1", "--branch", FLUTTER_VERSION,
+                        "https://github.com/flutter/flutter.git", directory], check=True)
+        if not sdk_matches(Path(directory)):
+            raise BuildError("Unexpected Flutter SDK revision")
+        executable = "flutter.bat" if os.name == "nt" else "flutter"
+        return compile_creator(output, str(Path(directory) / "bin" / executable))
+
+
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--manifest", type=Path, default=SITE / "downloads.pending.json")
+    parser.add_argument("--release", action="store_true",
+                        help="Build the complete bilingual site and Skin Studio for the current app version")
+    parser.add_argument("--manifest", type=Path)
     parser.add_argument("--download-config", "--config", type=Path)
     parser.add_argument("--artifact-dir", type=Path, help="Also verify release bytes; binaries are never copied")
     parser.add_argument("--language-origins", type=Path, help="EN/HU HTTPS origin JSON; otherwise CHRONO_LANGUAGE_ORIGINS or local links")
     parser.add_argument("--require-downloads", action="store_true", help="Require HTTPS links for Android, Windows, notices, source, checksums and mandatory records")
     parser.add_argument("--creator-dir", type=Path, help="Verified build/skin-creator-web package to mount at /create/")
     parser.add_argument("--build-creator", action="store_true", help="Compile and include the browser creator in one site build")
-    parser.add_argument("--flutter", default="flutter", help="Flutter executable used by --build-creator")
+    parser.add_argument("--flutter", help="Flutter executable used by --build-creator or --release")
     parser.add_argument("--require-creator", action="store_true", help="Fail if the browser skin creator package is omitted")
     parser.add_argument("--output", type=Path, default=SITE / "dist")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    with ExitStack() as staging:
+        return run_build(args, staging)
+
+
+def run_build(args: argparse.Namespace, staging: ExitStack) -> int:
     try:
-        downloads = load_downloads(args.manifest, args.download_config,
-                                  artifact_dir=args.artifact_dir, require_downloads=args.require_downloads)
-        origins = load_language_origins(args.language_origins)
         if args.build_creator and args.creator_dir is not None:
             raise BuildError("Choose --build-creator or a prebuilt --creator-dir, not both")
-        creator_dir = compile_creator(REPO / "build/skin-creator-web", args.flutter) if args.build_creator else args.creator_dir
+        origins = load_language_origins(args.language_origins)
+        creator_dir = args.creator_dir
+        if args.release:
+            if args.manifest or args.download_config:
+                raise BuildError("--release selects its own manifest and download links")
+            downloads = release_downloads(args.artifact_dir)
+            origins = origins or PUBLIC_ORIGINS
+            if creator_dir is None:
+                # Keep release packaging independent of an older local preview.
+                (REPO / "build").mkdir(exist_ok=True)
+                stage = staging.enter_context(tempfile.TemporaryDirectory(
+                    prefix="release-creator-", dir=REPO / "build"))
+                creator_dir = compile_release_creator(Path(stage) / "creator", args.flutter)
+        else:
+            downloads = load_downloads(args.manifest or SITE / "downloads.pending.json", args.download_config,
+                                       artifact_dir=args.artifact_dir, require_downloads=args.require_downloads)
+            if args.build_creator:
+                creator_dir = compile_creator(REPO / "build/skin-creator-web", args.flutter or "flutter")
         result = build(args.output, downloads, origins=origins or None, environ=os.environ,
-                       creator_dir=creator_dir, require_creator=args.require_creator)
-    except (BuildError, CreatorBuildError, OSError) as exc:
+                       creator_dir=creator_dir, require_creator=args.require_creator or args.release)
+    except (BuildError, CreatorBuildError, OSError, subprocess.CalledProcessError) as exc:
         print(f"Website build failed: {exc}", file=sys.stderr)
         return 1
     ready = sum(bool(item["url"]) for item in downloads if item["platform"] in REQUIRED_DOWNLOADS)

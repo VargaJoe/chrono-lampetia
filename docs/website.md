@@ -22,6 +22,33 @@ for a possible future app skin. It is a static design reference, not an
 implemented skin; no existing skin has been selected for replacement. This
 reference stays outside the generated website's asset allowlist.
 
+## Release build
+
+Run one command from the repository root with Python 3.10+ and Git:
+
+```sh
+python website/build.py --release
+```
+
+The command builds the English and Hungarian pages and Skin Studio in
+`website/dist/`. It generates `language-routes.json` for the two public
+origins and does not upload or publish anything.
+
+The app version in `pubspec.yaml` selects
+`website/releases/<version-without-build-number>.json`. Commit that manifest
+when preparing each release. The full version including the build number,
+GitHub tag, filenames, checksum list and editor source inputs must agree.
+A missing or stale manifest fails before compilation. Download URL overrides
+are ignored in this mode. To verify the actual files as well, add
+`--artifact-dir <release-directory>`.
+
+The build uses the pinned Flutter checkout on PATH when available. Otherwise
+it retrieves a temporary SDK and verifies its revision before running Flutter.
+Allow network access for the SDK and dependencies. Use `--flutter <executable>`
+to require a specific matching installation or `--creator-dir <directory>`
+to reuse a verified editor package for the same source. The build leaves
+existing preview packages alone.
+
 ## Build and preview
 
 From the repository root:
@@ -186,7 +213,7 @@ acceptance or after decline, parent-domain sharing and separate .hu/.eu choices.
 See [Google's consent guide](https://developers.google.com/tag-platform/security/guides/consent)
 and [manual page views](https://developers.google.com/analytics/devguides/collection/ga4/views).
 
-## Release build
+## Manual candidate checks
 
 Use the reviewed output of the [release pipeline](release-pipeline.md). Run
 the site checks locally against the exact release files and a freshly compiled
