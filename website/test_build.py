@@ -6,7 +6,11 @@ from __future__ import annotations
 import hashlib
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
+import runpy
+import shutil
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -17,7 +21,7 @@ import zipfile
 import build
 from tool import build_skin_creator as creator
 
-GITHUB_RELEASE = "https://github.com/VargaJoe/chrono-lampetia/releases/download/v1.0.0-alpha.2/"
+GITHUB_RELEASE = f"https://github.com/VargaJoe/chrono-lampetia/releases/download/v{build.VERSION.split('+')[0]}/"
 
 
 class Page(HTMLParser):
@@ -67,6 +71,114 @@ class WebsiteTests(unittest.TestCase):
 
     def load(self, **kwargs):
         return build.load_downloads(self.manifest, environ={}, **kwargs)
+
+    def test_release_uses_exact_manifest_and_ignores_local_download_overrides(self):
+        release_dir = self.root / "releases"
+        release_dir.mkdir()
+        for record in self.records:
+            record["url"] = GITHUB_RELEASE + record["filename"]
+        self.write_manifest()
+        selected = release_dir / f"{build.RELEASE_VERSION}.json"
+        shutil.copyfile(self.manifest, release_dir / "99.0.0-alpha.1.json")
+        with patch.object(build, "SITE", self.root), patch.dict(
+                os.environ, {"CHRONO_ANDROID_URL": "old", "CHRONO_DOWNLOAD_CONFIG": "old"}):
+            with self.assertRaises(build.BuildError):
+                build.release_downloads()
+            shutil.copyfile(self.manifest, selected)
+            with self.assertRaisesRegex(build.BuildError, "Skin Studio inputs"):
+                build.release_downloads()
+            with patch.object(build, "creator_inputs_sha256", return_value="b" * 64):
+                self.assertEqual([r["url"] for r in build.release_downloads()],
+                                 [r["url"] for r in self.records])
+            self.records[0]["url"] = "https://downloads.example.org/unrelated.apk"
+            self.write_manifest()
+            shutil.copyfile(self.manifest, selected)
+            with self.assertRaisesRegex(build.BuildError, "matching GitHub release"):
+                build.release_downloads()
+
+    def test_release_provenance_is_optional_and_bound_to_its_filename(self):
+        for record in self.records:
+            record["url"] = GITHUB_RELEASE + record["filename"]
+        extra = dict(self.records[0], platform="provenance", filename="provenance.json", url=None)
+        self.records.append(extra)
+        selected = self.root / "releases" / f"{build.RELEASE_VERSION}.json"
+        selected.parent.mkdir()
+        with patch.object(build, "SITE", self.root), patch.object(build, "creator_inputs_sha256", return_value="b" * 64):
+            for url in (None, GITHUB_RELEASE + "provenance.json"):
+                extra["url"] = url
+                self.write_manifest()
+                shutil.copyfile(self.manifest, selected)
+                self.assertEqual(build.release_downloads()[-1]["url"], url)
+            extra["url"] = GITHUB_RELEASE + "different.json"
+            self.write_manifest()
+            shutil.copyfile(self.manifest, selected)
+            with self.assertRaises(build.BuildError):
+                build.release_downloads()
+
+    def test_release_rejects_overrides_and_missing_manifest_before_compilation(self):
+        output = self.root / "site"
+        with patch.object(build, "compile_release_creator") as compile_sdk:
+            for args in (["--manifest", str(self.manifest)], ["--config", "override.json"]):
+                self.assertEqual(build.main(["--release", "--output", str(output), *args]), 1)
+            with patch.object(build, "SITE", self.root):
+                self.assertEqual(build.main(["--release", "--output", str(output)]), 1)
+            compile_sdk.assert_not_called()
+        self.assertFalse(output.exists())
+
+    def test_app_version_drives_tag_and_filenames(self):
+        site = self.root / "website"
+        site.mkdir()
+        shutil.copyfile(build.SITE / "build.py", site / "build.py")
+        pubspec = self.root / "pubspec.yaml"
+        pubspec.write_text("version: 2.4.0-alpha.38+74\n")
+        with patch.object(sys, "path", sys.path.copy()):
+            other = runpy.run_path(str(site / "build.py"))
+        self.assertEqual(other["VERSION"], "2.4.0-alpha.38+74")
+        self.assertEqual(other["RELEASE_VERSION"], "2.4.0-alpha.38")
+        self.assertTrue(other["GITHUB_RELEASE"].endswith("/v2.4.0-alpha.38/"))
+        self.assertEqual(other["REQUIRED_DOWNLOADS"]["android"],
+                         "chrono-lampetia-2.4.0-alpha.38-build.74-android.apk")
+        with self.assertRaises(other["BuildError"]):
+            other["validate_url"](GITHUB_RELEASE + "notices.zip", "notices")
+        for version in ("../../bad+2", "1.0.0", "1.0.0+1\nversion: 2.0.0+1"):
+            pubspec.write_text(f"version: {version}\n")
+            with self.assertRaises(build.BuildError):
+                build.application_version(pubspec)
+
+    def test_release_sdk_must_match_before_running_flutter(self):
+        with patch.object(build.shutil, "which", return_value=None), \
+                patch.object(build.subprocess, "run") as git, \
+                patch.object(build, "sdk_matches", return_value=False), \
+                patch.object(build, "compile_creator") as compile_sdk:
+            with self.assertRaisesRegex(build.BuildError, "supplied"):
+                build.compile_release_creator(self.root / "creator", "missing-flutter")
+            git.assert_not_called()
+            with self.assertRaisesRegex(build.BuildError, "revision"):
+                build.compile_release_creator(self.root / "creator", None)
+            self.assertIn(build.FLUTTER_VERSION, git.call_args.args[0])
+            compile_sdk.assert_not_called()
+
+    def test_release_uses_installed_sdk_or_cleans_temporary_sdk_after_failure(self):
+        installed = str(self.root / "sdk/bin/flutter")
+        output = self.root / "creator"
+        with patch.object(build.shutil, "which", return_value=installed) as which, \
+                patch.object(build.subprocess, "run") as git, \
+                patch.object(build, "sdk_matches", return_value=True), \
+                patch.object(build, "compile_creator", return_value=output) as compile_sdk:
+            self.assertEqual(build.compile_release_creator(output, None), output)
+            compile_sdk.assert_called_once_with(output, installed)
+            git.assert_not_called()
+            which.return_value = None
+            for failure in (None, build.CreatorBuildError("failed")):
+                compile_sdk.side_effect = failure
+                if failure:
+                    with self.assertRaises(build.CreatorBuildError):
+                        build.compile_release_creator(output, None)
+                else:
+                    self.assertEqual(build.compile_release_creator(output, None), output)
+                checkout = Path(git.call_args.args[0][-1])
+                self.assertEqual(Path(compile_sdk.call_args.args[1]).parent, checkout / "bin")
+                self.assertFalse(checkout.exists())
 
     def test_release_gate_verifies_local_source_and_all_five_artifacts(self):
         with patch("tool.export_public_source.verify_source") as verify:
@@ -275,7 +387,7 @@ class WebsiteTests(unittest.TestCase):
                 url.replace("github.com", "github.com:443"), url.replace("github.com", "github.com."),
                 url.replace("github.com", "github.com.example.org"), url.replace("github.com", "files.example.org"),
                 url.replace("VargaJoe", "another"), url.replace("/chrono-lampetia/", "/solar-time/"),
-                url.replace("v1.0.0-alpha.2", "latest"), url.replace("download/", "download/../download/"),
+                url.replace(f"v{build.RELEASE_VERSION}", "latest"), url.replace("download/", "download/../download/"),
                 url.replace("VargaJoe", "%56argaJoe"), url.replace(filename, f"%{ord(filename[0]):02X}" + filename[1:]),
                 url + "/", url + "?", url + "#", url + "?download=1", url + "#fragment",
             ):
@@ -637,6 +749,22 @@ class CreatorWebsiteTests(unittest.TestCase):
         self.raw = raw
         self.package = creator.package_creator(raw, self.root / "creator")
         self.output = self.root / "site"
+
+    def test_release_command_builds_both_locales_and_editor(self):
+        with patch.dict(os.environ, {}, clear=True), \
+                patch.object(build, "release_downloads", return_value=[]), \
+                patch.object(build, "compile_release_creator", return_value=self.package) as compile_sdk:
+            self.assertEqual(build.main(["--release", "--output", str(self.output)]), 0)
+            compile_sdk.assert_called_once()
+            self.assertFalse(compile_sdk.call_args.args[0].parent.exists())
+            self.assertTrue((self.output / "create/main.dart.js").is_file())
+            for lang in ("hu", "en"):
+                page = (self.output / lang / "index.html").read_text(encoding="utf-8")
+                self.assertIn(build.VERSION, page)
+                self.assertNotIn("{version}", page)
+            routes = build.read_json(self.output / "language-routes.json")
+            self.assertEqual(routes["origins"], build.PUBLIC_ORIGINS)
+            self.assertEqual(len(routes["routes"]), 12)
 
     def test_candidate_and_published_creator_require_matching_source_before_output_changes(self):
         source = {"platform": "source", "filename": "Chrono-Lampetia-source.zip", "size": 20,
