@@ -4,6 +4,7 @@
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
+import '../../solar_day/application/solar_day_calculator.dart';
 import '../../../core/skin_packages/skin_package_validator.dart';
 import '../../../core/theme/theme_service.dart';
 import '../../../platform/home_widget/widget_bitmap_renderer.dart';
@@ -41,6 +42,7 @@ class _CreatorWidgetPreviewState extends State<CreatorWidgetPreview> {
                   ? const ui.Size(360, 180)
                   : const ui.Size(180, 180),
           solarTime: widget.time,
+          solarArc: SolarDayCalculator.previewArc(widget.time),
           offset: const Duration(minutes: -44),
           clockTheme: theme,
           atmosphereStills: config.atmosphere,

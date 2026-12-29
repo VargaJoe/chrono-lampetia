@@ -1,0 +1,102 @@
+{
+  "id": "community.disc",
+  "name": "Korong",
+  "version": "1.0.0",
+  "author": "Chrono Lampetia Project Authors",
+  "description": "A monochrome dial with a moving seconds dot and IBM Plex Mono digits.",
+  "enabled": true,
+  "defaultClockFace": "framedQuarterTicks",
+  "availableClockFaces": [
+    "handsOnly",
+    "frameAndHands",
+    "quarterTicks",
+    "allTicks",
+    "framedQuarterTicks",
+    "framedAllTicks",
+    "quarterNumbers",
+    "allHours"
+  ],
+  "lightColors": {
+    "primary": "#141618",
+    "secondary": "#626566",
+    "background": "#FAFAF7",
+    "surface": "#FAFAF7",
+    "onPrimary": "#FAFAF7",
+    "onSecondary": "#FAFAF7",
+    "onBackground": "#141618",
+    "onSurface": "#141618",
+    "accent": "#141618",
+    "error": "#A73D36"
+  },
+  "darkColors": {
+    "primary": "#F2F3EF",
+    "secondary": "#A9ACAB",
+    "background": "#0B0C0D",
+    "surface": "#0B0C0D",
+    "onPrimary": "#0B0C0D",
+    "onSecondary": "#0B0C0D",
+    "onBackground": "#F2F3EF",
+    "onSurface": "#F2F3EF",
+    "accent": "#F2F3EF",
+    "error": "#FFB4AB"
+  },
+  "typography": {
+    "fontFamily": "Figtree",
+    "displayFontFamily": "IBMPlexMono",
+    "headingWeight": 500,
+    "bodyWeight": 400
+  },
+  "clockTheme": {
+    "light": {
+      "analogClockFace": "#FAFAF7",
+      "analogClockBorder": "#D9DBD8",
+      "analogClockBorderWidth": 1,
+      "analogHourHand": "#141618",
+      "analogMinuteHand": "#141618",
+      "analogSecondHand": "#141618",
+      "analogClockNumbers": "#626566",
+      "analogClockTicks": "#626566",
+      "digitalBackground": "#00000000",
+      "digitalForeground": "#141618",
+      "digitalBorder": "#00000000",
+      "solarTimeBackground": "#00000000",
+      "solarTimeForeground": "#141618",
+      "solarTimeAccent": "#141618"
+    },
+    "dark": {
+      "analogClockFace": "#0B0C0D",
+      "analogClockBorder": "#393B3B",
+      "analogClockBorderWidth": 1,
+      "analogHourHand": "#F2F3EF",
+      "analogMinuteHand": "#F2F3EF",
+      "analogSecondHand": "#F2F3EF",
+      "analogClockNumbers": "#A9ACAB",
+      "analogClockTicks": "#A9ACAB",
+      "digitalBackground": "#00000000",
+      "digitalForeground": "#F2F3EF",
+      "digitalBorder": "#00000000",
+      "solarTimeBackground": "#00000000",
+      "solarTimeForeground": "#F2F3EF",
+      "solarTimeAccent": "#F2F3EF"
+    }
+  },
+  "effects": {
+    "minimalStyle": "disc",
+    "solidBackground": true,
+    "outlinedReadouts": false,
+    "glowMaxOpacity": 0,
+    "widgetTransparent": {
+      "digitalFill": "#F2F3EF",
+      "captionFill": "#F2F3EF",
+      "dualSilhouette": true,
+      "handOutline": true,
+      "hourHandFill": "#F2F3EF",
+      "minuteHandFill": "#F2F3EF",
+      "secondHandFill": "#F2F3EF",
+      "ringFill": "#F2F3EF",
+      "tickFill": "#F2F3EF",
+      "glowOpacity": 0,
+      "glowBlurDp": 0
+    }
+  }
+}

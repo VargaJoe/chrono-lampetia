@@ -21,14 +21,15 @@ class ThemeService {
   static void setAuthoringPreview(SkinConfiguration? configuration) {
     _authoringPreview = configuration;
   }
+
   // Map to store hardcoded skin configurations
   static final Map<String, SkinConfiguration> _builtinConfigurations = {
     'classic': ClassicSkin.configuration,
 
-    'minimal': SkinConfiguration(
+    'minimal': const SkinConfiguration(
       skin: AppSkin.minimal,
       defaultClockFace: 'framedQuarterTicks',
-      availableClockFaces: const [
+      availableClockFaces: [
         'handsOnly',
         'frameAndHands',
         'quarterTicks',
@@ -39,52 +40,42 @@ class ThemeService {
         'allHours',
       ],
       lightColors: SkinColorPalette(
-        primary: Color(0xFF333333), // Charcoal
-        secondary: Color(0xFFF2F2F2), // Cool Gray
-        background: Color(0xFFFFFFFF), // White
-        surface: Color(0xFFF2F2F2),
-        onPrimary: Color(0xFFFFFFFF),
-        onSecondary: Color(0xFF333333),
-        onBackground: Color(0xFF333333),
-        onSurface: Color(0xFF333333),
-        accent: Color(0xFF2AB7CA),
+        primary: Color(0xFF006774),
+        secondary: Color(0xFF52646D),
+        background: Color(0xFFF7F9FA),
+        surface: Color(0xFFF7F9FA),
+        onPrimary: Color(0xFFF7F9FA),
+        onSecondary: Color(0xFFF7F9FA),
+        onBackground: Color(0xFF202B32),
+        onSurface: Color(0xFF202B32),
+        accent: Color(0xFF008B9B),
         error: Color(0xFFD32F2F),
-        timeOfDayGradients: {
-          'dawn': [Color(0xFFE0E0E0), Color(0xFFF5F5F5)],
-          'day': [Color(0xFFFFFFFF), Color(0xFFFAFAFA)],
-          'dusk': [Color(0xFFF5F5F5), Color(0xFFE0E0E0)],
-          'night': [Color(0xFF9E9E9E), Color(0xFF757575)],
-        },
-        glassColor: Color(0xFFFFFFFF).withOpacity(0.8),
-        glassBorderColor: Colors.black.withOpacity(0.05),
-        glowColor: Color(0xFF333333).withOpacity(0.2),
+        glassBorderColor: Color(0xFFD5DFE3),
       ),
       darkColors: SkinColorPalette(
-        primary: Color(0xFFE0E0E0), // Light gray
-        secondary: Color(0xFF424242), // Dark gray
-        background: Color(0xFF121212),
-        surface: Color(0xFF1E1E1E),
-        onPrimary: Color(0xFF000000),
-        onSecondary: Color(0xFFE0E0E0),
-        onBackground: Color(0xFFE0E0E0),
-        onSurface: Color(0xFFE0E0E0),
-        accent: Color(0xFF4DD0E1),
+        primary: Color(0xFF47D7DE),
+        secondary: Color(0xFFA0B0B8),
+        background: Color(0xFF12181C),
+        surface: Color(0xFF12181C),
+        onPrimary: Color(0xFF12181C),
+        onSecondary: Color(0xFF12181C),
+        onBackground: Color(0xFFEBF1F3),
+        onSurface: Color(0xFFEBF1F3),
+        accent: Color(0xFF47D7DE),
         error: Color(0xFFEF5350),
-        timeOfDayGradients: {
-          'dawn': [Color(0xFF424242), Color(0xFF616161)],
-          'day': [Color(0xFF616161), Color(0xFF757575)],
-          'dusk': [Color(0xFF616161), Color(0xFF424242)],
-          'night': [Color(0xFF212121), Color(0xFF000000)],
-        },
-        glassColor: Color(0xFF1E1E1E).withOpacity(0.7),
-        glassBorderColor: Colors.white.withOpacity(0.1),
-        glowColor: Color(0xFFE0E0E0).withOpacity(0.3),
+        glassBorderColor: Color(0xFF344046),
       ),
       typography: SkinTypography(
-        fontFamily: 'Roboto',
-        displayFontFamily: null,
-        headingWeight: FontWeight.w500,
+        fontFamily: 'Figtree',
+        displayFontFamily: 'Roboto',
+        headingWeight: FontWeight.w400,
         bodyWeight: FontWeight.w400,
+      ),
+      effects: SkinEffects(
+        minimalStyle: 'line',
+        solidBackground: true,
+        outlinedReadouts: false,
+        glowMaxOpacity: 0,
       ),
     ),
     // Pre-JSON helio: same id + palette as assets/skins/helio.json.
@@ -211,7 +202,7 @@ class ThemeService {
   /// Opt-in: non-empty atmosphere, components, or transparent clock face
   /// (Helio pre-JSON). JSON atmosphere skins (Nature, Metropolis, Cyberpunk)
   /// use this path via atmosphere/effects/components — not the legacy card layout.
-  /// Bundled classic/minimal and other bundled non-atmosphere skins keep their
+  /// Bundled non-atmosphere skins without overlay effects keep their
   /// legacy card layout. Community packages always use the shared overlay home.
   static bool usesOverlayHome(AppSkin skin) {
     if (skin.id.startsWith('community.')) return true;
@@ -406,9 +397,7 @@ class ThemeService {
         _builtinConfigurations[skin.id] ??
         _builtinConfigurations[AppSkin.helio.id] ??
         _builtinConfigurations[AppSkin.minimal.id]!;
-    debugPrint(
-      'Found JSON config, faces: ${config.availableClockFaces}',
-    );
+    debugPrint('Found JSON config, faces: ${config.availableClockFaces}');
     return config;
   }
 
@@ -515,45 +504,30 @@ class ThemeService {
     );
   }
 
-  /// Built-in clock palettes: approved Classic and unchanged Minimal.
+  /// Built-in clock palettes: Classic and Minimal.
   static ClockTheme _builtinClockTheme(AppSkin skin, bool isDark) {
     if (skin == AppSkin.classic) {
       return isDark ? ClassicSkin.darkClock : ClassicSkin.lightClock;
     }
 
-    if (isDark) {
-      return const ClockTheme(
-        analogClockFace: Color(0xFF1E1E1E),
-        analogClockBorder: Color(0xFF666666),
-        analogClockBorderWidth: 2.0,
-        analogHourHand: Color(0xFFE0E0E0),
-        analogMinuteHand: Color(0xFFE0E0E0),
-        analogSecondHand: Color(0xFF4DD0E1),
-        analogClockNumbers: Color(0xFFE0E0E0),
-        analogClockTicks: Color(0xFF666666),
-        digitalBackground: Color(0xFF2D2D2D),
-        digitalForeground: Color(0xFFE0E0E0),
-        digitalBorder: Color(0xFF666666),
-        solarTimeBackground: Color(0xFF4DD0E1),
-        solarTimeForeground: Color(0xFFFFFFFF),
-        solarTimeAccent: Color(0xFFE0E0E0),
-      );
-    }
-    return const ClockTheme(
-      analogClockFace: Color(0xFFFFFFFF),
-      analogClockBorder: Color(0xFF333333),
-      analogClockBorderWidth: 2.0,
-      analogHourHand: Color(0xFF333333),
-      analogMinuteHand: Color(0xFF333333),
-      analogSecondHand: Color(0xFF2AB7CA),
-      analogClockNumbers: Color(0xFF333333),
-      analogClockTicks: Color(0xFF666666),
-      digitalBackground: Color(0xFFF5F5F5),
-      digitalForeground: Color(0xFF333333),
-      digitalBorder: Color(0xFF666666),
-      solarTimeBackground: Color(0xFF2AB7CA),
-      solarTimeForeground: Color(0xFFFFFFFF),
-      solarTimeAccent: Color(0xFF333333),
+    final colors = getSkinConfiguration(
+      skin,
+    ).getColors(isDark ? Brightness.dark : Brightness.light);
+    return ClockTheme(
+      analogClockFace: colors.background,
+      analogClockBorder: colors.glassBorderColor ?? colors.secondary,
+      analogClockBorderWidth: 1,
+      analogHourHand: colors.onBackground,
+      analogMinuteHand: colors.onBackground,
+      analogSecondHand: colors.accent,
+      analogClockNumbers: colors.secondary,
+      analogClockTicks: colors.secondary,
+      digitalBackground: Colors.transparent,
+      digitalForeground: colors.onBackground,
+      digitalBorder: Colors.transparent,
+      solarTimeBackground: Colors.transparent,
+      solarTimeForeground: colors.onBackground,
+      solarTimeAccent: colors.primary,
     );
   }
 

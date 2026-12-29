@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart' show LicenseEntryWithLineBreaks, Licens
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/scheduler.dart';
+import 'package:solar_time/src/features/solar_day/application/solar_day_calculator.dart';
 import 'package:solar_time/src/features/clock/application/clock_display_time.dart';
 import 'package:solar_time/src/core/brand/app_brand.dart';
 import 'package:solar_time/src/features/clock/application/clock_controller.dart';
@@ -1111,6 +1112,16 @@ class _MyHomePageState extends State<MyHomePage>
       skin: widget.selectedSkin,
       preferences: widget.displayPreferences,
       solarTime: _hasLocation ? _currentClockTime : null,
+      solarArc:
+          _hasLocation &&
+                  ThemeService.getEffects(widget.selectedSkin)?.minimalStyle ==
+                      'sunArc'
+              ? SolarDayCalculator.arcAt(
+                _currentLocalTime,
+                latitude: latlon.$1,
+                longitude: latlon.$2,
+              )
+              : null,
       localTime: _currentLocalTime,
       coords: _helioCoordsLine(),
       offset: _displayOffset?.replaceFirst('Offset: ', ''),

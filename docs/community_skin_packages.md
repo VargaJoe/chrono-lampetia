@@ -17,7 +17,7 @@ See [release readiness](release-readiness.md) for the remaining device checks.
 
 ## Which skins can I share?
 
-You may use and modify 14 of the 15 example skins, including Copper Dunes,
+You may use and modify 16 of the 17 example skins, including Copper Dunes,
 for personal use. Sharing these designs, configurations or artwork separately
 requires permission, even after modification and even for free. The exception
 for intact official app releases and their matching source archives does not
@@ -94,14 +94,14 @@ authoring directories are never overwritten.
 
 ### Build the repository example collection
 
-The 15 example source folders and `examples/community_skin/collection.json`
+The 17 example source folders and `examples/community_skin/collection.json`
 are checked in. Importable archives and starter ZIPs under `artifacts/` are
 generated outputs. From a fresh checkout, Python 3.10+ builds and validates
-collection 1.2.5 without Flutter or earlier local artifacts:
+collection 1.3.0 without Flutter or earlier local artifacts:
 
 ```powershell
 python tool/build_community_collection.py
-python tool/build_community_starter.py --output build/community-starter-1.2.5
+python tool/build_community_starter.py --output build/community-starter-1.3.0
 ```
 
 `--output` also selects a separate archive directory for the collection builder.
@@ -223,7 +223,7 @@ solidBackground (default false), numbers
 glassBlurSigma (0–40), glassRadius (0–100), glowMaxOpacity (0–1), colours
 glassTintLight, glassTintDark, handStyle (standard, instrument, image, sculpted,
 botanical, architectural, cybernetic, lancet, eyelet), numeralStyle (arabic or roman,
-default arabic), fixedScene and widgetTransparent. The latter supports colours digitalFill,
+default arabic), minimalStyle, fixedScene and widgetTransparent. The latter supports colours digitalFill,
 captionFill, glowColor, hourHandFill, minuteHandFill, secondHandFill,
 ringFill, tickFill, booleans dualSilhouette, handOutline, and numbers
 glowOpacity (0–1), glowBlurDp (0–40). Historical bundled-only extra fields
@@ -268,6 +268,24 @@ native geometry and app-bundled fonts. Build it as a real `.solar-skin` archive:
 python tool/skin_package.py build examples/community_skin/ivory_brass artifacts/skin-review/ivory-brass-1.0.0.solar-skin
 python tool/skin_package.py validate artifacts/skin-review/ivory-brass-1.0.0.solar-skin
 ```
+
+### Minimal clock designs
+
+The optional `effects.minimalStyle` field selects a native dial and readout
+layout. Use exactly `"line"`, `"sunArc"` or `"disc"`. Omit the field for the
+standard layout. The package validators reject explicit `null`, other types
+and unrecognized names. Earlier app versions reject this field, so import
+these packages with a build that supports minimal designs.
+
+| Value | Design | Example folder in the starter kit |
+| --- | --- | --- |
+| `line` | Fine lines and a contrasting seconds readout | Built-in Minimal design |
+| `sunArc` | A solar arc over a layered horizon, with Figtree digits | `examples/sun_arc` (Napív) |
+| `disc` | A contrasting disc with a moving seconds dot and IBM Plex Mono digits | `examples/disc` (Korong) |
+
+Napív and Korong use `solidBackground: true` and `outlinedReadouts: false`.
+Both start with `framedQuarterTicks`, offer all eight standard face presets
+and use app-bundled fonts. Their archives require no image or font files.
 
 ### Personal photograph example
 
@@ -372,7 +390,7 @@ still an independent widget setting.
 | Each JSON / each README or LICENSE | 256 KiB / 128 KiB |
 | Image dimension / pixels per image | 4096 per side / 16 Mi pixels |
 | Combined image pixels per package | 32 Mi pixels |
-| Installed packages | 16 |
+| Installed packages | 24 |
 | Installed archives / referenced image asset bytes | 128 MiB / 64 MiB |
 
 ZIP metadata is preflighted, actual DEFLATE output bounded, and CRCs verified.

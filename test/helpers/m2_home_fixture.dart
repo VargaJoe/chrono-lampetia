@@ -7,6 +7,7 @@ import 'package:solar_time/src/core/theme/app_skin.dart';
 import 'package:solar_time/src/core/theme/theme_service.dart';
 import 'package:solar_time/src/features/clock/presentation/clock_home_view.dart';
 import 'package:solar_time/src/features/settings/domain/display_preferences.dart';
+import 'package:solar_time/src/features/solar_day/domain/solar_arc.dart';
 import 'm2_test_harness.dart';
 
 final m2Skins = [
@@ -44,6 +45,7 @@ Future<void> pumpM2Home(
   Size size = const Size(390, 844),
   double textScale = 1,
   DateTime? solarTime,
+  SolarArc? solarArc,
   DateTime? localTime,
   DisplayPreferences? preferences,
   bool loading = false,
@@ -74,6 +76,7 @@ Future<void> pumpM2Home(
         home: ClockHomeView(
           skin: skin,
           preferences: preferences ?? m2Preferences(),
+          solarArc: hasLocation ? solarArc : null,
           solarTime: hasLocation ? time : null,
           localTime: localTime ?? DateTime(2026, 10, 23, 12, 0, 0),
           coords: hasLocation ? '47.50°N   19.04°E' : null,

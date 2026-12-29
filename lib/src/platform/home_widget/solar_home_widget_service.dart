@@ -10,6 +10,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:solar_time/src/features/solar_day/application/solar_day_calculator.dart';
 import 'package:solar_time/src/core/solar_time_calculator.dart';
 import 'package:solar_time/src/features/clock/application/clock_session_store.dart';
 import 'package:solar_time/src/core/theme/app_skin.dart';
@@ -144,6 +145,14 @@ class SolarHomeWidgetService {
       final components = ThemeService.getComponents(skin);
       final bezel = components?.bezelImage;
       final effects = ThemeService.getEffects(skin);
+      final solarArc =
+          effects?.minimalStyle == 'sunArc'
+              ? SolarDayCalculator.arcAt(
+                now,
+                latitude: coords.$1,
+                longitude: coords.$2,
+              )
+              : null;
       final config = ThemeService.getSkinConfiguration(skin);
       final solidReadouts = effects?.outlinedReadouts == false;
       final sceneryClockTheme =
@@ -187,6 +196,7 @@ class SolarHomeWidgetService {
       final smallBytes = await _renderer.renderPng(
         logicalSize: const Size(140, 140),
         solarTime: solar,
+        solarArc: solarArc,
         offset: offset,
         clockTheme: clockTheme,
         backgroundColor: config.getColors(brightness).background,
@@ -211,6 +221,7 @@ class SolarHomeWidgetService {
       final digitalSmallBytes = await _renderer.renderPng(
         logicalSize: const Size(140, 140),
         solarTime: solar,
+        solarArc: solarArc,
         offset: offset,
         clockTheme: clockTheme,
         backgroundColor: config.getColors(brightness).background,
@@ -237,6 +248,7 @@ class SolarHomeWidgetService {
       final wideBytes = await _renderer.renderPng(
         logicalSize: const Size(320, 140),
         solarTime: solar,
+        solarArc: solarArc,
         offset: offset,
         clockTheme: clockTheme,
         backgroundColor: config.getColors(brightness).background,

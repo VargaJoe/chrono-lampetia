@@ -3,6 +3,7 @@
 
 import 'dart:math' as math;
 
+import 'package:solar_time/src/features/solar_day/domain/solar_arc.dart';
 import 'package:solar_time/src/features/solar_day/domain/solar_day.dart';
 
 /// NOAA/Meeus solar position with numerical rise, set, and transit searches.
@@ -22,7 +23,38 @@ class SolarDayCalculator {
   static const _secondsPerDay = 86400.0;
   static const _scanSeconds = 300.0;
   static const _rootPrecisionSeconds = 0.0001;
-  static final _thresholdSine = math.sin(_radians(-0.833));
+
+  /// Use the civil instant, never a clock reading already shifted to solar time.
+  static SolarArc arcAt(
+    DateTime instant, {
+    required double latitude,
+    required double longitude,
+  }) {
+    final state = _positionAt(
+      instant.microsecondsSinceEpoch / Duration.microsecondsPerDay,
+      longitude,
+    );
+    return SolarArc(
+      latitude: _radians(latitude),
+      declination: state.declination,
+      hourAngle: _radians((state.hourAngle + 180) % 360 - 180),
+    );
+  }
+
+  /// The preview slider already specifies the apparent solar hour in Budapest.
+  static SolarArc previewArc(DateTime solarTime) {
+    final state = _positionAt(
+      solarTime.microsecondsSinceEpoch / Duration.microsecondsPerDay,
+      0,
+    );
+    final hours =
+        solarTime.hour + solarTime.minute / 60 + solarTime.second / 3600;
+    return SolarArc(
+      latitude: _radians(47.5),
+      declination: state.declination,
+      hourAngle: _radians((hours - 12) * 15),
+    );
+  }
 
   SolarDayResult calculate(SolarDayInput input) {
     final length = input.windowDuration.inMicroseconds / 1000000.0;
@@ -35,7 +67,7 @@ class SolarDayCalculator {
           math.cos(latitude) *
               math.cos(state.declination) *
               math.cos(_radians(state.hourAngle % 360)) -
-          _thresholdSine;
+          SolarArc.horizonSine;
     }
 
     double slope(double second) => height(second + 1) - height(second - 1);
@@ -169,6 +201,10 @@ class SolarDayCalculator {
     final epochDays =
         input.dayStartUtc.microsecondsSinceEpoch / Duration.microsecondsPerDay +
         seconds / _secondsPerDay;
+    return _positionAt(epochDays, input.longitude);
+  }
+
+  static _SolarPosition _positionAt(double epochDays, double longitude) {
     final julianDay = epochDays + 2440587.5;
     final t = (julianDay - 2451545.0) / 36525;
     final meanLongitude = (280.46646 + t * (36000.76983 + t * 0.0003032)) % 360;
@@ -207,7 +243,7 @@ class SolarDayCalculator {
         );
     return _SolarPosition(
       declination,
-      epochDays * 360 + input.longitude + equationOfTime / 4 - 180,
+      epochDays * 360 + longitude + equationOfTime / 4 - 180,
     );
   }
 

@@ -210,6 +210,7 @@ class SkinEffects {
 
   /// Opt in to slatted display lettering and local neon ink on scenery.
   final bool neonDisplay;
+  final String? minimalStyle;
   final FixedSceneEffects? fixedScene;
 
   const SkinEffects({
@@ -227,6 +228,7 @@ class SkinEffects {
     this.outlinedReadouts = true,
     this.offsetBadge = false,
     this.neonDisplay = false,
+    this.minimalStyle,
     this.fixedScene,
   });
 
@@ -261,6 +263,7 @@ class SkinEffects {
       widgetTransparent: widgetTransparent,
       outlinedReadouts: json['outlinedReadouts'] as bool? ?? true,
       offsetBadge: json['offsetBadge'] as bool? ?? false,
+      minimalStyle: json['minimalStyle'] as String?,
       neonDisplay: json['neonDisplay'] as bool? ?? false,
       fixedScene:
           json['fixedScene'] == null

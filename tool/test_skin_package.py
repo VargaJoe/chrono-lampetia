@@ -47,6 +47,17 @@ class AuthoringWorkflowTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 helper.validate_files({**files, 'skin.json': json.dumps(broken).encode()})
 
+    def test_optional_minimal_style_accepts_only_exact_names(self):
+        helper.validate_effects({})
+        for value in ('line', 'sunArc', 'disc'):
+            helper.validate_effects({'minimalStyle': value})
+        for value in (None, '', 'sunarc', ' disc', False, 1, [], {}):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'Unsupported minimalStyle'):
+                helper.validate_effects({'minimalStyle': value})
+        for field in ('unknown', 'solidBackground'):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                helper.validate_effects({'minimalStyle': 'line', field: 'false'})
+
     def test_botanical_native_style_builds_without_image_hands_and_stays_strict(self):
         skin_path = self.folder / 'skin.json'
         skin = json.loads(skin_path.read_bytes())

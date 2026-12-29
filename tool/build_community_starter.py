@@ -14,16 +14,15 @@ import subprocess
 import sys
 import zipfile
 
-from build_community_collection import build_collection
+from build_community_collection import DEFAULT_OUTPUT, build_collection
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'artifacts/community-examples/1.2.5'
 GUIDE = ROOT / 'docs/design/community-examples-20261118/english-patch.md'
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, default=OUT)
+    parser.add_argument('--output', type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
     catalog = build_collection(args.output)
     entries: dict[str, bytes] = {

@@ -47,7 +47,7 @@ class InstalledSkinPackage {
 class SkinPackageService {
   static final instance = SkinPackageService();
   static const maxArchiveBytes = SkinPackageZip.maxArchiveBytes;
-  static const maxInstalledPackages = 16;
+  static const maxInstalledPackages = 24;
   static const maxInstalledArchiveBytes = 128 * 1024 * 1024;
   static const maxActiveAssetBytes = 64 * 1024 * 1024;
   final SkinPackageStorage _storage;
@@ -248,7 +248,7 @@ class SkinPackageService {
     if (!_index.containsKey(package.id) &&
         _index.length >= maxInstalledPackages) {
       throw const SkinPackageException(
-        'At most 16 community skins can be installed.',
+        'At most $maxInstalledPackages community skins can be installed.',
       );
     }
     final archivesSize = _archiveSizes.entries

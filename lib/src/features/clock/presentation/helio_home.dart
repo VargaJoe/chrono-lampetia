@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import 'package:solar_time/src/features/solar_day/domain/solar_arc.dart';
 import 'package:solar_time/src/core/theme/app_skin.dart';
 import 'package:solar_time/src/core/theme/clock_theme.dart';
 import 'package:solar_time/src/core/theme/json_skin_config.dart';
@@ -85,7 +86,10 @@ class HelioAnalog extends StatelessWidget {
   final bool running;
   final ValueNotifier<DateTime>? syncedTime;
 
+  final SolarArc? solarArc;
+
   const HelioAnalog({
+    this.solarArc,
     super.key,
     required this.time,
     required this.size,
@@ -116,6 +120,8 @@ class HelioAnalog extends StatelessWidget {
         );
       },
       child: AnalogClock(
+        solarArc: solarArc,
+        minimalStyle: effects?.minimalStyle,
         time: time,
         size: size,
         clockTheme: theme,
