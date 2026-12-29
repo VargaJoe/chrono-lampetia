@@ -1,0 +1,102 @@
+{
+  "id": "community.sun_arc",
+  "name": "Napív",
+  "version": "1.0.0",
+  "author": "Chrono Lampetia Project Authors",
+  "description": "A solar arc above a layered horizon, with warm amber highlights and Figtree digits.",
+  "enabled": true,
+  "defaultClockFace": "framedQuarterTicks",
+  "availableClockFaces": [
+    "handsOnly",
+    "frameAndHands",
+    "quarterTicks",
+    "allTicks",
+    "framedQuarterTicks",
+    "framedAllTicks",
+    "quarterNumbers",
+    "allHours"
+  ],
+  "lightColors": {
+    "primary": "#98410F",
+    "secondary": "#76614E",
+    "background": "#F8F2E7",
+    "surface": "#F8F2E7",
+    "onPrimary": "#F8F2E7",
+    "onSecondary": "#F8F2E7",
+    "onBackground": "#392C23",
+    "onSurface": "#392C23",
+    "accent": "#BD5715",
+    "error": "#A73D36"
+  },
+  "darkColors": {
+    "primary": "#FFA554",
+    "secondary": "#C7B5A4",
+    "background": "#191818",
+    "surface": "#191818",
+    "onPrimary": "#191818",
+    "onSecondary": "#191818",
+    "onBackground": "#F9ECDC",
+    "onSurface": "#F9ECDC",
+    "accent": "#FFA554",
+    "error": "#FFB4AB"
+  },
+  "typography": {
+    "fontFamily": "Figtree",
+    "displayFontFamily": "Figtree",
+    "headingWeight": 500,
+    "bodyWeight": 400
+  },
+  "clockTheme": {
+    "light": {
+      "analogClockFace": "#F8F2E7",
+      "analogClockBorder": "#E2D5C1",
+      "analogClockBorderWidth": 1,
+      "analogHourHand": "#392C23",
+      "analogMinuteHand": "#392C23",
+      "analogSecondHand": "#BD5715",
+      "analogClockNumbers": "#76614E",
+      "analogClockTicks": "#76614E",
+      "digitalBackground": "#00000000",
+      "digitalForeground": "#392C23",
+      "digitalBorder": "#00000000",
+      "solarTimeBackground": "#00000000",
+      "solarTimeForeground": "#392C23",
+      "solarTimeAccent": "#98410F"
+    },
+    "dark": {
+      "analogClockFace": "#191818",
+      "analogClockBorder": "#453932",
+      "analogClockBorderWidth": 1,
+      "analogHourHand": "#F9ECDC",
+      "analogMinuteHand": "#F9ECDC",
+      "analogSecondHand": "#FFA554",
+      "analogClockNumbers": "#C7B5A4",
+      "analogClockTicks": "#C7B5A4",
+      "digitalBackground": "#00000000",
+      "digitalForeground": "#F9ECDC",
+      "digitalBorder": "#00000000",
+      "solarTimeBackground": "#00000000",
+      "solarTimeForeground": "#F9ECDC",
+      "solarTimeAccent": "#FFA554"
+    }
+  },
+  "effects": {
+    "minimalStyle": "sunArc",
+    "solidBackground": true,
+    "outlinedReadouts": false,
+    "glowMaxOpacity": 0,
+    "widgetTransparent": {
+      "digitalFill": "#F9ECDC",
+      "captionFill": "#FFA554",
+      "dualSilhouette": true,
+      "handOutline": true,
+      "hourHandFill": "#F9ECDC",
+      "minuteHandFill": "#F9ECDC",
+      "secondHandFill": "#FFA554",
+      "ringFill": "#F9ECDC",
+      "tickFill": "#F9ECDC",
+      "glowOpacity": 0,
+      "glowBlurDp": 0
+    }
+  }
+}

@@ -19,7 +19,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
 DESCRIPTOR = ROOT / 'examples/community_skin/collection.json'
-DEFAULT_OUTPUT = ROOT / 'artifacts/community-examples/1.2.5'
+DEFAULT_OUTPUT = ROOT / 'artifacts/community-examples/1.3.0'
 spec = importlib.util.spec_from_file_location('skin_package', ROOT / 'tool/skin_package.py')
 helper = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(helper)

@@ -23,7 +23,10 @@ void _expectDigits(WidgetTester tester, DateTime time) {
       _clockText(time),
     );
   } else {
-    expect(find.text(_clockText(time)), findsWidgets);
+    expect(
+      find.bySemanticsLabel('Solar time ${_clockText(time)}'),
+      findsOneWidget,
+    );
   }
 }
 

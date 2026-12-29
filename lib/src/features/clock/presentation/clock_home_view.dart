@@ -8,8 +8,10 @@ import 'package:solar_time/src/core/theme/atmosphere.dart';
 import 'package:solar_time/src/core/theme/theme_service.dart';
 import 'package:solar_time/src/features/settings/domain/display_preferences.dart';
 import 'package:solar_time/src/features/clock/domain/clock_face_style.dart';
+import 'package:solar_time/src/features/solar_day/domain/solar_arc.dart';
 import 'clock_readability.dart';
 import 'helio_home.dart';
+import 'minimal_readouts.dart';
 
 /// The atmosphere home renderer, shared by the live clock and isolated preview.
 /// State, persistence and location acquisition remain the caller's responsibility.
@@ -17,6 +19,7 @@ class ClockHomeView extends StatelessWidget {
   final AppSkin skin;
   final DisplayPreferences preferences;
   final DateTime? solarTime;
+  final SolarArc? solarArc;
   final DateTime localTime;
   final String? coords;
   final String? offset;
@@ -42,6 +45,7 @@ class ClockHomeView extends StatelessWidget {
     required this.skin,
     required this.preferences,
     required this.solarTime,
+    this.solarArc,
     required this.localTime,
     required this.locationTitle,
     required this.sourceLabel,
@@ -74,6 +78,16 @@ class ClockHomeView extends StatelessWidget {
     final config = ThemeService.getSkinConfiguration(skin);
     final clockTheme = ThemeService.getClockTheme(skin, brightness);
     final panels = preferences.readabilityPanels;
+    final style = config.effects?.minimalStyle;
+    final minimal =
+        style == null
+            ? null
+            : MinimalReadouts(
+              style,
+              config.getColors(brightness),
+              clockTheme.analogClockBorder,
+              panels,
+            );
     final outlinedReadouts = config.effects?.outlinedReadouts ?? true;
     final hour =
         solarTime == null
@@ -119,6 +133,13 @@ class ClockHomeView extends StatelessWidget {
     final analogComponents =
         showAnalog ? ThemeService.getComponents(skin) : null;
     final showDigital = _visible(ClockComponent.digitalClock);
+    final selector = _visible(ClockComponent.locationSelector);
+    final coordinates = _visible(ClockComponent.gpsLocation) ? coords : null;
+    final footerCoords = minimal != null && selector ? coordinates : null;
+    final readoutCoords = footerCoords == null ? coordinates : null;
+    final visibleOffset =
+        _visible(ClockComponent.solarTimeOffset) ? offset : null;
+    final showLocal = _visible(ClockComponent.localTime);
     final showMap = _visible(ClockComponent.locationMap);
     final pinnedMap = showMap && preferences.pinMap;
     final pinAnalog = preferences.pinClock && showAnalog;
@@ -126,17 +147,19 @@ class ClockHomeView extends StatelessWidget {
     final hasPinnedClock = pinAnalog || pinDigital;
 
     Widget digital({bool compact = false}) {
-      Widget value(DateTime? time) => HelioDigitalSolar(
-        solarTime: time,
-        loading: solarTime == null,
-        clockTheme: clockTheme,
-        typography: config.typography,
-        readabilityPanels: panels,
-        compact: compact,
-        outlinedReadouts: outlinedReadouts,
-        neonDisplay: config.effects?.neonDisplay ?? false,
-        readability: palette,
-      );
+      Widget value(DateTime? time) =>
+          minimal?.digital(solarTime == null ? null : time, compact: compact) ??
+          HelioDigitalSolar(
+            solarTime: time,
+            loading: solarTime == null,
+            clockTheme: clockTheme,
+            typography: config.typography,
+            readabilityPanels: panels,
+            compact: compact,
+            outlinedReadouts: outlinedReadouts,
+            neonDisplay: config.effects?.neonDisplay ?? false,
+            readability: palette,
+          );
       return syncedTime == null
           ? value(solarTime)
           : ValueListenableBuilder<DateTime>(
@@ -148,6 +171,7 @@ class ClockHomeView extends StatelessWidget {
     Widget analog(double size) {
       Widget value(DateTime time) => HelioAnalog(
         time: time,
+        solarArc: solarArc,
         size: size,
         theme: clockTheme,
         clockFace: analogFace,
@@ -173,16 +197,22 @@ class ClockHomeView extends StatelessWidget {
       final hasMetadata =
           fixedTime ||
           error != null ||
-          (_visible(ClockComponent.solarTimeOffset) && offset != null) ||
-          _visible(ClockComponent.localTime) ||
-          (_visible(ClockComponent.gpsLocation) && coords != null);
+          visibleOffset != null ||
+          showLocal ||
+          readoutCoords != null;
       if (!hasDigital && !hasMetadata) {
         return const SizedBox.shrink(key: ValueKey('clock-readout'));
       }
       return Container(
         key: const ValueKey('clock-readout'),
         width: double.infinity,
-        padding: EdgeInsets.all(compact ? 8 : 16),
+        padding:
+            minimal == null
+                ? EdgeInsets.all(compact ? 8 : 16)
+                : EdgeInsets.symmetric(
+                  horizontal: 13,
+                  vertical: compact ? 8 : 24,
+                ),
         decoration: BoxDecoration(
           color: palette.surface,
           borderRadius: BorderRadius.circular(
@@ -194,22 +224,32 @@ class ClockHomeView extends StatelessWidget {
           children: [
             if (hasDigital) ...[
               digital(compact: compact),
-              const SizedBox(height: 12),
+              if (minimal == null || hasMetadata)
+                SizedBox(height: minimal != null && !compact ? 32 : 12),
             ],
-            HelioMetaLines(
-              offset: _visible(ClockComponent.solarTimeOffset) ? offset : null,
-              showLocal: _visible(ClockComponent.localTime),
-              localTime: localTime,
-              coords: _visible(ClockComponent.gpsLocation) ? coords : null,
-              error: error,
-              fixedTime: fixedTime,
-              clockTheme: clockTheme,
-              typography: config.typography,
-              readabilityPanels: panels,
-              outlinedReadouts: outlinedReadouts,
-              offsetBadge: config.effects?.offsetBadge ?? false,
-              readability: palette,
-            ),
+            if (minimal != null)
+              minimal.metadata(
+                localTime: showLocal ? localTime : null,
+                offset: visibleOffset,
+                coords: readoutCoords,
+                error: error,
+                fixedTime: fixedTime,
+              )
+            else
+              HelioMetaLines(
+                offset: visibleOffset,
+                showLocal: showLocal,
+                localTime: localTime,
+                coords: readoutCoords,
+                error: error,
+                fixedTime: fixedTime,
+                clockTheme: clockTheme,
+                typography: config.typography,
+                readabilityPanels: panels,
+                outlinedReadouts: outlinedReadouts,
+                offsetBadge: config.effects?.offsetBadge ?? false,
+                readability: palette,
+              ),
           ],
         ),
       );
@@ -277,7 +317,6 @@ class ClockHomeView extends StatelessWidget {
     );
 
     Widget location(double mapHeight) {
-      final selector = _visible(ClockComponent.locationSelector);
       if (!selector && !showMap) {
         return const SizedBox.shrink(key: ValueKey('location-panel'));
       }
@@ -297,8 +336,16 @@ class ClockHomeView extends StatelessWidget {
           children: [
             if (selector)
               Padding(
-                padding: const EdgeInsets.all(8),
-                child: _locationSelector(context, palette),
+                padding:
+                    minimal == null
+                        ? const EdgeInsets.all(8)
+                        : const EdgeInsets.symmetric(horizontal: 13),
+                child: _locationSelector(
+                  context,
+                  palette,
+                  minimal,
+                  footerCoords,
+                ),
               ),
             if (showMap) mapView(mapHeight),
           ],
@@ -316,12 +363,14 @@ class ClockHomeView extends StatelessWidget {
       icon: icon,
       tooltip: tooltip,
       onPressed: onPressed,
-      borderColor: palette.accent,
-      iconColor: ClockReadability.readable(
-        palette.foreground,
-        palette.panelSurface,
-      ),
-      fill: palette.panelSurface.withAlpha(245),
+      borderColor: minimal == null ? palette.accent : Colors.transparent,
+      iconColor:
+          minimal?.ink ??
+          ClockReadability.readable(palette.foreground, palette.panelSurface),
+      fill:
+          minimal == null
+              ? palette.panelSurface.withAlpha(245)
+              : Colors.transparent,
     );
 
     return Scaffold(
@@ -390,13 +439,16 @@ class ClockHomeView extends StatelessWidget {
                                 !wide &&
                                 constraints.maxHeight <
                                     MediaQuery.textScalerOf(context).scale(160);
-                            final compact = constraints.maxHeight < 450 || wide;
+                            final compact =
+                                constraints.maxHeight < 450 ||
+                                wide ||
+                                (minimal != null && showMap);
                             final clockWidth =
                                 wide && hasPinnedClock
                                     ? (constraints.maxWidth - 20) * .44
                                     : constraints.maxWidth;
                             final analogSize = math.min(
-                              320.0,
+                              minimal == null ? 320.0 : 304.0,
                               math.min(
                                 clockWidth * .88,
                                 hasPinnedClock
@@ -419,26 +471,18 @@ class ClockHomeView extends StatelessWidget {
                                               220.0,
                                             )
                                             : 180.0);
-                                // The selector and map share one block in both modes.
-                                // Match its capped two-line label to reserve overlay
-                                // clearance even with a long name and 200% text.
-                                final label = TextPainter(
-                                  text: TextSpan(
-                                    text: _selectedLocationLabel,
-                                    style: _selectorStyle(palette),
-                                  ),
-                                  maxLines: pinnedMap ? 1 : 2,
-                                  ellipsis: '…',
-                                  textDirection: Directionality.of(context),
-                                  textScaler: MediaQuery.textScalerOf(context),
-                                )..layout(
-                                  maxWidth: math.max(1, area.maxWidth - 72),
-                                );
                                 final selectorHeight =
-                                    _visible(ClockComponent.locationSelector)
-                                        ? math.max(48.0, label.height + 24) + 16
+                                    selector && pinnedMap
+                                        ? minimal?.selectorHeight(
+                                              context,
+                                              footerCoords,
+                                            ) ??
+                                            _pinnedSelectorHeight(
+                                              context,
+                                              palette,
+                                              area.maxWidth,
+                                            )
                                         : 0.0;
-                                label.dispose();
                                 final clearance =
                                     mapHeight + selectorHeight + 16;
                                 // A pinned clock can leave less room than the
@@ -593,7 +637,33 @@ class ClockHomeView extends StatelessWidget {
   TextStyle _selectorStyle(ClockReadability palette) =>
       TextStyle(color: palette.foreground, fontSize: 16, height: 1.2);
 
-  Widget _locationSelector(BuildContext context, ClockReadability palette) {
+  // Match the pinned selector's single-line label at the current text scale.
+  double _pinnedSelectorHeight(
+    BuildContext context,
+    ClockReadability palette,
+    double width,
+  ) {
+    final label = TextPainter(
+      text: TextSpan(
+        text: _selectedLocationLabel,
+        style: _selectorStyle(palette),
+      ),
+      maxLines: 1,
+      ellipsis: '…',
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout(maxWidth: math.max(1, width - 72));
+    final height = math.max(48.0, label.height + 24) + 16;
+    label.dispose();
+    return height;
+  }
+
+  Widget _locationSelector(
+    BuildContext context,
+    ClockReadability palette,
+    MinimalReadouts? minimal,
+    String? footerCoords,
+  ) {
     final outlinedReadouts =
         ThemeService.getEffects(skin)?.outlinedReadouts ?? true;
     final popupSurface =
@@ -679,64 +749,79 @@ class ClockHomeView extends StatelessWidget {
             ),
           ],
       child: Semantics(
-        label: 'Choose location: $selected',
+        label:
+            footerCoords == null
+                ? 'Choose location: $selected'
+                : 'Choose location: $selected, $footerCoords',
         button: true,
         excludeSemantics: true,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 48),
-          decoration: BoxDecoration(
-            color:
-                preferences.readabilityPanels
-                    ? Colors.transparent
-                    : palette.panelSurface.withAlpha(40),
-            border: Border.all(color: palette.accent.withAlpha(180)),
-            borderRadius: BorderRadius.circular(8),
-          ),
-          padding: const EdgeInsets.all(12),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  selected,
-                  maxLines:
-                      preferences.pinMap && _visible(ClockComponent.locationMap)
-                          ? 1
-                          : 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: _selectorStyle(palette).copyWith(
-                    shadows:
-                        preferences.readabilityPanels
-                            ? null
-                            : !outlinedReadouts
-                            ? ClockReadability.softTextShadows(
-                              palette.foreground,
-                            )
-                            : [
-                              for (final offset in const [
-                                Offset(-1, -1),
-                                Offset(1, -1),
-                                Offset(-1, 1),
-                                Offset(1, 1),
-                              ])
-                                Shadow(
-                                  color:
-                                      palette.foreground.computeLuminance() < .4
-                                          ? Colors.white
-                                          : Colors.black,
-                                  offset:
-                                      offset *
-                                      MediaQuery.textScalerOf(context).scale(1),
-                                  blurRadius: 2,
-                                ),
-                            ],
-                  ),
-                ),
+        child:
+            minimal?.selector(
+              selected,
+              footerCoords,
+              pinned:
+                  preferences.pinMap && _visible(ClockComponent.locationMap),
+            ) ??
+            Container(
+              constraints: const BoxConstraints(minHeight: 48),
+              decoration: BoxDecoration(
+                color:
+                    preferences.readabilityPanels
+                        ? Colors.transparent
+                        : palette.panelSurface.withAlpha(40),
+                border: Border.all(color: palette.accent.withAlpha(180)),
+                borderRadius: BorderRadius.circular(8),
               ),
-              const SizedBox(width: 8),
-              Icon(Icons.expand_more, color: palette.foreground),
-            ],
-          ),
-        ),
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      selected,
+                      maxLines:
+                          preferences.pinMap &&
+                                  _visible(ClockComponent.locationMap)
+                              ? 1
+                              : 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: _selectorStyle(palette).copyWith(
+                        shadows:
+                            preferences.readabilityPanels
+                                ? null
+                                : !outlinedReadouts
+                                ? ClockReadability.softTextShadows(
+                                  palette.foreground,
+                                )
+                                : [
+                                  for (final offset in const [
+                                    Offset(-1, -1),
+                                    Offset(1, -1),
+                                    Offset(-1, 1),
+                                    Offset(1, 1),
+                                  ])
+                                    Shadow(
+                                      color:
+                                          palette.foreground
+                                                      .computeLuminance() <
+                                                  .4
+                                              ? Colors.white
+                                              : Colors.black,
+                                      offset:
+                                          offset *
+                                          MediaQuery.textScalerOf(
+                                            context,
+                                          ).scale(1),
+                                      blurRadius: 2,
+                                    ),
+                                ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Icon(Icons.expand_more, color: palette.foreground),
+                ],
+              ),
+            ),
       ),
     );
   }

@@ -6,6 +6,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
 import 'package:flutter/painting.dart' show paintImage, BoxFit;
+import 'package:solar_time/src/features/solar_day/domain/solar_arc.dart';
 import 'package:solar_time/src/core/theme/atmosphere.dart';
 import 'package:solar_time/src/core/theme/fixed_scene_lighting.dart';
 import 'package:solar_time/src/core/theme/clock_theme.dart';
@@ -37,6 +38,7 @@ class WidgetBitmapRenderer {
   Future<Uint8List> renderPng({
     required ui.Size logicalSize,
     required DateTime solarTime,
+    SolarArc? solarArc,
     required Duration offset,
     required ClockTheme clockTheme,
     ui.Color? backgroundColor,
@@ -161,6 +163,7 @@ class WidgetBitmapRenderer {
       solarTime,
       clockTheme,
       clockFace: clockFace,
+      solarArc: solarArc,
       components: components,
       bezelImagePath: bezelImagePath,
       // A face bitmap may contain baked analog indices. Digital-only clocks
@@ -227,6 +230,7 @@ class WidgetBitmapRenderer {
     DateTime time,
     ClockTheme theme, {
     required String clockFace,
+    SolarArc? solarArc,
     required SkinComponents? components,
     required String? bezelImagePath,
     required String? clockFaceImagePath,
@@ -258,6 +262,8 @@ class WidgetBitmapRenderer {
       canvas.scale(pixelRatio);
       final wt = transparentEffects;
       final painter = ClockPainter(
+        minimalStyle: effects?.minimalStyle,
+        solarArc: solarArc,
         time: time,
         theme: wt == null ? theme : _transparentClockTheme(theme, wt),
         clockFace: clockFace,

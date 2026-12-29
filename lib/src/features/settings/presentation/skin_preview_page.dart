@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Chrono-Lampetia-1.0
 
 import 'package:flutter/material.dart';
+import 'package:solar_time/src/features/solar_day/application/solar_day_calculator.dart';
 import 'package:solar_time/src/core/theme/app_skin.dart';
 import 'package:solar_time/src/core/theme/theme_service.dart';
 import 'package:solar_time/src/features/clock/presentation/clock_home_view.dart';
@@ -219,6 +220,7 @@ class _SkinPreviewPageState extends State<SkinPreviewPage> {
                 showAppBar: false,
                 preferences: _preferences,
                 solarTime: time,
+                solarArc: SolarDayCalculator.previewArc(time),
                 localTime: time.add(const Duration(minutes: 44)),
                 coords: '47.5000° N · 19.0400° E',
                 offset: '−44 min from local time',

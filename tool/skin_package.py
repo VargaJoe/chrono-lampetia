@@ -119,7 +119,7 @@ def validate_effects(effects):
     booleans = {'clockFaceTransparent', 'bezelReplacesBorder', 'outlinedReadouts', 'offsetBadge', 'neonDisplay', 'solidBackground'}
     colors = {'glassTintLight', 'glassTintDark'}
     known_keys(effects, booleans | colors | {'glassBlurSigma', 'glassRadius', 'handStyle', 'numeralStyle',
-               'glowMaxOpacity', 'widgetTransparent', 'fixedScene'}, 'effects')
+               'minimalStyle', 'glowMaxOpacity', 'widgetTransparent', 'fixedScene'}, 'effects')
     for key in booleans:
         require(effects.get(key) is None or type(effects[key]) is bool, f'{key} must be boolean')
     for key in colors:
@@ -132,6 +132,8 @@ def validate_effects(effects):
             'Unsupported handStyle')
     require(effects.get('numeralStyle') is None or effects['numeralStyle'] in ('arabic', 'roman'),
             'Unsupported numeralStyle')
+    require('minimalStyle' not in effects or effects['minimalStyle'] in ('line', 'sunArc', 'disc'),
+            'Unsupported minimalStyle')
     if effects.get('fixedScene') is not None:
         validate_fixed_scene(effects['fixedScene'])
     if effects.get('widgetTransparent') is not None:

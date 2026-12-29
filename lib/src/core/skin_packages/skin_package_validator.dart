@@ -456,6 +456,7 @@ class SkinPackageValidator {
       'glassRadius',
       'handStyle',
       'numeralStyle',
+      'minimalStyle',
       'glowMaxOpacity',
       'widgetTransparent',
       'fixedScene',
@@ -494,6 +495,10 @@ class SkinPackageValidator {
     if (effects['numeralStyle'] != null &&
         !{'arabic', 'roman'}.contains(effects['numeralStyle'])) {
       _fail('Unsupported numeralStyle.');
+    }
+    if (effects.containsKey('minimalStyle') &&
+        !const {'line', 'sunArc', 'disc'}.contains(effects['minimalStyle'])) {
+      _fail('Unsupported minimalStyle.');
     }
     if (effects['fixedScene'] != null) {
       _fixedScene(_map(effects['fixedScene'], 'fixedScene'));

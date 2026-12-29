@@ -14,6 +14,7 @@ import '../../../core/theme/theme_service.dart';
 import '../../../features/clock/domain/clock_face_style.dart';
 import '../../../features/clock/presentation/clock_home_view.dart';
 import '../../../features/settings/domain/display_preferences.dart';
+import '../../solar_day/application/solar_day_calculator.dart';
 import '../domain/creator_project.dart';
 import '../platform/creator_download.dart';
 import 'creator_widget_preview.dart';
@@ -241,6 +242,25 @@ class _CreatorPageState extends State<CreatorPage> {
     });
   }
 
+  String get _importInstructions {
+    final effects = _project?.skin['effects'];
+    final requiresMinimal = effects is Map && effects['minimalStyle'] != null;
+    final version =
+        requiresMinimal
+            ? t(
+              'This design requires a Lampetia build with Minimal dial support. Alpha.2 cannot import it.',
+              'Ehhez a skinhez az új Minimal számlapokat támogató Lampetia szükséges. Az alpha.2 még nem tudja importálni.',
+            )
+            : t(
+              'Use Lampetia 1.0.0-alpha.2 or newer.',
+              'Az importáláshoz a Lampetia 1.0.0-alpha.2 vagy újabb verziója kell.',
+            );
+    return t(
+      '$version Open Settings → Community skin packages → Import skin package. Select your download, check the preview, then choose Use this skin and Apply.',
+      '$version Nyisd meg a Settings → Community skin packages → Import skin package menüt. Válaszd ki a fájlt, ellenőrizd az előnézetet, majd koppints a Use this skin és az Apply gombra.',
+    );
+  }
+
   Future<void> _save() async => _operation(() async {
     final project = _project!;
     final bytes = await project.exportPackage();
@@ -254,8 +274,8 @@ class _CreatorPageState extends State<CreatorPage> {
         _dirty = false;
         _error = null;
         _notice = t(
-          'Download started. In Lampetia 1.0.0-alpha.2 or newer, open Settings → Community skin packages → Import skin package. You can also reopen this file here to continue editing.',
-          'A letöltés elindult. A Lampetia 1.0.0-alpha.2 vagy újabb verziójában: Settings → Community skin packages → Import skin package. A fájlt itt is újranyithatod a szerkesztés folytatásához.',
+          'Download started. $_importInstructions You can also reopen this file here to continue editing.',
+          'A letöltés elindult. $_importInstructions A fájlt itt is újranyithatod a szerkesztés folytatásához.',
         );
       });
     }
@@ -1282,10 +1302,7 @@ class _CreatorPageState extends State<CreatorPage> {
     ),
     const SizedBox(height: 24),
     Text(
-      t(
-        'Use Lampetia 1.0.0-alpha.2 or newer. Open Settings → Community skin packages → Import skin package. Select your download, check the preview, then choose Use this skin and Apply.',
-        'Az importáláshoz a Lampetia 1.0.0-alpha.2 vagy újabb verziója kell. Nyisd meg a Settings → Community skin packages → Import skin package menüt. Válaszd ki a fájlt, ellenőrizd az előnézetet, majd koppints a Use this skin és az Apply gombra.',
-      ),
+      _importInstructions,
       style: const TextStyle(fontSize: 16, height: 1.5),
     ),
     const SizedBox(height: 16),
@@ -1508,6 +1525,7 @@ class _CreatorPageState extends State<CreatorPage> {
                       readabilityPanels: _panels,
                     ),
                     solarTime: time,
+                    solarArc: SolarDayCalculator.previewArc(time),
                     localTime: time.add(const Duration(minutes: 44)),
                     locationTitle: 'Budapest · sample',
                     sourceLabel: 'PREVIEW',

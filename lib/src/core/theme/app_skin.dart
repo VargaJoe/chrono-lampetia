@@ -23,7 +23,7 @@ class AppSkin {
   static const minimal = AppSkin._builtin(
     id: 'minimal',
     name: 'Minimal',
-    description: 'Simple monochrome with clean lines',
+    description: 'Fine lines, an open dial and turquoise seconds.',
   );
 
   static const helio = AppSkin._builtin(

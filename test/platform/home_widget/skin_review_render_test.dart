@@ -248,6 +248,7 @@ void main() {
               centerHubImage: images[5],
               tickImage: images[6],
               overlayImage: images[7],
+              minimalStyle: config.effects?.minimalStyle,
               handStyle: config.effects?.handStyle ?? 'instrument',
               numeralStyle: config.effects?.numeralStyle ?? 'arabic',
               displayFontFamily:

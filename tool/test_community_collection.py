@@ -33,7 +33,7 @@ class CommunityCollectionTest(unittest.TestCase):
         descriptor.write_text(json.dumps(catalog), encoding='utf-8')
         return descriptor, catalog['packages'][0]
 
-    def test_clean_source_kit_builds_all_fifteen_and_preserves_matching_receipts(self):
+    def test_clean_source_kit_builds_every_package_and_preserves_matching_receipts(self):
         output = self.root / 'clean'
         result = subprocess.run(
             [sys.executable, str(ROOT / 'tool/build_community_starter.py'), '--output', str(output)],
@@ -42,15 +42,19 @@ class CommunityCollectionTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         catalog = json.loads((output / 'catalog.json').read_bytes())
         self.assertEqual(catalog, json.loads(collection.DESCRIPTOR.read_bytes()))
-        self.assertEqual(len(list(output.glob('*.solar-skin'))), 15)
-        self.assertEqual(len(list(output.glob('*.solar-skin.sha256'))), 15)
+        count = len(catalog['packages'])
+        self.assertEqual(count, 17)
+        self.assertEqual(collection.DEFAULT_OUTPUT.name, catalog['version'])
+        self.assertEqual(len(list(output.glob('*.solar-skin'))), count)
+        self.assertEqual(len(list(output.glob('*.solar-skin.sha256'))), count)
         for row in catalog['packages']:
             archive = output / row['archive']
             manifest, _ = collection.helper.validate_files(collection.helper.read_package(archive))
             self.assertEqual(manifest['id'], row['id'])
-        starter = output / 'ChronoLampetia-community-starter-1.2.5.zip'
+        starter = output / f"ChronoLampetia-community-starter-{catalog['version']}.zip"
         with collection.zipfile.ZipFile(starter) as archive:
             public = json.loads(archive.read('catalog.json'))
+            self.assertIn(starter.name, archive.read('README.md').decode('utf-8'))
             self.assertEqual(archive.read('LICENSE'), (ROOT / 'LICENSE').read_bytes())
             terms = archive.read('licenses/Lampetia-artwork.txt')
             self.assertEqual(terms, (ROOT / 'licenses/Lampetia-artwork.txt').read_bytes())
@@ -72,7 +76,7 @@ class CommunityCollectionTest(unittest.TestCase):
                         self.assertTrue(text.startswith(terms))
                         self.assertNotIn(b'Dedicated to the public domain', text)
                         self.assertNotIn(b'creativecommons.org/publicdomain', text)
-            self.assertEqual(len(public['packages']), 15)
+            self.assertEqual(len(public['packages']), count)
             self.assertTrue(all(row['source'].startswith('examples/') for row in public['packages']))
             self.assertIn('examples/cyberware_stencil/assets/ChronoStencil.ttf', archive.namelist())
             self.assertFalse(any(name.endswith('.solar-skin') for name in archive.namelist()))

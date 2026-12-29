@@ -19,6 +19,7 @@ import 'package:solar_time/src/core/theme/skin_assets.dart';
 import 'package:solar_time/src/core/theme/theme_service.dart';
 import 'package:solar_time/src/features/clock/presentation/analog_clock.dart';
 import 'package:solar_time/src/features/clock/presentation/clock_home_view.dart';
+import 'package:solar_time/src/features/solar_day/application/solar_day_calculator.dart';
 import 'package:solar_time/src/platform/home_widget/widget_bitmap_renderer.dart';
 import 'package:solar_time/src/platform/home_widget/widget_prefs.dart';
 
@@ -28,9 +29,9 @@ import '../../helpers/m2_test_harness.dart';
 const _export = bool.fromEnvironment('EXPORT_COMMUNITY_COLLECTION');
 const _archiveRoot = String.fromEnvironment(
   'COMMUNITY_COLLECTION_ARCHIVES',
-  defaultValue: 'artifacts/community-examples/1.2.5',
+  defaultValue: 'artifacts/community-examples/1.3.0',
 );
-const _output = 'build/skin-review/community-examples-collection-1.2.5';
+const _output = 'build/skin-review/community-examples-collection-1.3.0';
 const _ids = [
   'community.classic_blue_legacy',
   'community.cody_walk',
@@ -40,12 +41,14 @@ const _ids = [
   'community.cyberpunk_smooth',
   'community.cyberware_heavy_neon',
   'community.cyberware_stencil',
+  'community.disc',
   'community.helio_legacy',
   'community.helio_sunburst',
   'community.ivory_brass',
   'community.metropolis_legacy',
   'community.nature_legacy',
   'community.nature_naturalist',
+  'community.sun_arc',
   'community.urban_precision',
 ];
 const _faces = [
@@ -220,6 +223,7 @@ Future<Uint8List> _widget(
   bool clear = false,
   String layout = 'analog',
   bool atmosphere = true,
+  DateTime? arcTime,
 }) {
   final digital = layout == 'stacked' || layout == 'inline';
   final wide = layout == 'wide';
@@ -227,6 +231,9 @@ Future<Uint8List> _widget(
   return const WidgetBitmapRenderer().renderPng(
     logicalSize: wide ? const Size(320, 140) : const Size(160, 160),
     solarTime: _captureTime(config, mode),
+    solarArc: SolarDayCalculator.previewArc(
+      arcTime ?? _captureTime(config, mode),
+    ),
     offset: const Duration(minutes: 34, seconds: 56),
     clockTheme: theme,
     backgroundColor: config.getColors(mode).background,
@@ -277,6 +284,7 @@ Future<void> _pumpImportedHome(
             showMap: false,
           ).copyWith(selectedClockFace: config.defaultClockFace),
           solarTime: _captureTime(config, mode),
+          solarArc: SolarDayCalculator.previewArc(_captureTime(config, mode)),
           localTime: _captureTime(
             config,
             mode,
@@ -527,6 +535,53 @@ void main() {
   );
 
   test(
+    'sun position reaches the analog widget only when marks are enabled',
+    () async {
+      final config = _configurations['community.sun_arc']!;
+      Future<Uint8List> render(
+        int hour,
+        String face, {
+        String layout = 'analog',
+      }) => _widget(
+        config,
+        Brightness.light,
+        face: face,
+        layout: layout,
+        arcTime: DateTime.utc(2026, 6, 21, hour),
+      );
+      // Keep the hands and digits fixed so only the solar position can change.
+      for (final face in ['handsOnly', 'frameAndHands']) {
+        expect(await render(9, face), await render(15, face));
+      }
+      const face = 'framedQuarterTicks';
+      final morning = await render(9, face);
+      expect(morning, isNot(equals(await render(15, face))));
+      expect(morning, isNot(equals(await render(0, face))));
+      expect(
+        await render(9, face, layout: 'stacked'),
+        await render(15, face, layout: 'stacked'),
+      );
+    },
+  );
+
+  test('minimal packages retain all native faces and their display fonts', () {
+    for (final (id, style, font) in const [
+      ('community.sun_arc', 'sunArc', 'Figtree'),
+      ('community.disc', 'disc', 'IBMPlexMono'),
+    ]) {
+      final config = _configurations[id]!;
+      expect(config.effects!.minimalStyle, style);
+      expect(config.effects!.solidBackground, isTrue);
+      expect(config.effects!.outlinedReadouts, isFalse);
+      expect(config.defaultClockFace, 'framedQuarterTicks');
+      expect(config.availableClockFaces, _faces);
+      expect(config.typography.fontFamily, 'Figtree');
+      expect(config.typography.displayFontFamily, font);
+      expect(_imagePaths(config), isEmpty);
+    }
+  });
+
+  test(
     'imported asset/font references resolve from the archive and app font manifest',
     () {
       expect(_rasterCount, greaterThan(24));
@@ -614,7 +669,13 @@ void main() {
               config.effects?.numeralStyle ?? 'arabic',
             );
             expect(analog.clockFace, config.defaultClockFace);
-            final digits = tester.widgetList<Text>(find.text(timeText));
+            final split = config.effects?.minimalStyle == 'sunArc';
+            final digits = tester.widgetList<Text>(
+              find.text(split ? timeText.substring(0, 5) : timeText),
+            );
+            if (split) {
+              expect(find.text(timeText.substring(6)), findsOneWidget);
+            }
             expect(digits, isNotEmpty);
             if (config.typography.displayFontFamily case final family?) {
               expect(digits.last.style!.fontFamily, family);

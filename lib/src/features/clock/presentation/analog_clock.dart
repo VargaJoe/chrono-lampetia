@@ -7,6 +7,7 @@ import 'classic_clock_art.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:solar_time/src/features/solar_day/domain/solar_arc.dart';
 import 'package:solar_time/src/core/brand/app_brand.dart';
 import 'package:solar_time/src/core/theme/app_skin.dart';
 import 'package:solar_time/src/core/theme/json_skin_config.dart';
@@ -14,6 +15,8 @@ import 'package:solar_time/src/core/theme/clock_theme.dart';
 import 'package:solar_time/src/core/theme/theme_service.dart';
 import 'package:solar_time/src/core/theme/skin_assets.dart';
 import 'package:solar_time/src/features/clock/domain/clock_face_style.dart';
+
+part 'minimal_dial.dart';
 
 Future<ui.Image?> loadImage(String path) async {
   if (path.isEmpty) return null;
@@ -43,6 +46,8 @@ class AnalogClock extends StatefulWidget {
   final String clockFace;
   final CustomPainter? backgroundPainter;
   final String? clockFaceImage;
+  final String? minimalStyle;
+  final SolarArc? solarArc;
   final String handStyle;
   final String numeralStyle;
   final double? glowMaxOpacity;
@@ -67,6 +72,8 @@ class AnalogClock extends StatefulWidget {
     this.clockFace = 'framedQuarterTicks',
     this.backgroundPainter,
     this.clockFaceImage,
+    this.minimalStyle,
+    this.solarArc,
     this.handStyle = 'standard',
     this.numeralStyle = 'arabic',
     this.glowMaxOpacity,
@@ -280,6 +287,8 @@ class _AnalogClockState extends State<AnalogClock>
           backgroundPainter: widget.backgroundPainter,
           drawFaceBackground: true,
           clockFaceImage: _clockFaceImage,
+          minimalStyle: widget.minimalStyle,
+          solarArc: widget.solarArc,
           handStyle: widget.handStyle,
           numeralStyle: widget.numeralStyle,
           glowMaxOpacity: widget.glowMaxOpacity,
@@ -316,6 +325,8 @@ class ClockPainter extends CustomPainter {
   final CustomPainter? backgroundPainter;
   final bool drawFaceBackground;
   final ui.Image? clockFaceImage;
+  final String? minimalStyle;
+  final SolarArc? solarArc;
   final String handStyle;
   final String numeralStyle;
   final double? glowMaxOpacity;
@@ -352,6 +363,8 @@ class ClockPainter extends CustomPainter {
     this.backgroundPainter,
     this.drawFaceBackground = true,
     this.clockFaceImage,
+    this.minimalStyle,
+    this.solarArc,
     this.handStyle = 'standard',
     this.numeralStyle = 'arabic',
     this.glowMaxOpacity,
@@ -407,6 +420,10 @@ class ClockPainter extends CustomPainter {
     final radius = min(centerX, centerY);
     if (_imageHands) {
       _paintImageComponents(canvas, size, center, radius);
+      return;
+    }
+    if (minimalStyle != null) {
+      _paintMinimal(canvas, center, radius);
       return;
     }
     if (_instrument) {
@@ -1513,6 +1530,24 @@ class ClockPainter extends CustomPainter {
     }
   }
 
+  String _hourLabel(int i) =>
+      numeralStyle == 'roman'
+          ? const [
+            'XII',
+            'I',
+            'II',
+            'III',
+            'IV',
+            'V',
+            'VI',
+            'VII',
+            'VIII',
+            'IX',
+            'X',
+            'XI',
+          ][i]
+          : (i == 0 ? 12 : i).toString();
+
   ClockFaceStyle _resolveStyle() =>
       ClockFaceStyle.parse(clockFace) ?? ClockFaceStyle.framedQuarterTicks;
 
@@ -1708,23 +1743,7 @@ class ClockPainter extends CustomPainter {
       }
       final angle = i * 2 * pi / 12 - pi / 2;
       text.text = TextSpan(
-        text:
-            numeralStyle == 'roman'
-                ? const [
-                  'XII',
-                  'I',
-                  'II',
-                  'III',
-                  'IV',
-                  'V',
-                  'VI',
-                  'VII',
-                  'VIII',
-                  'IX',
-                  'X',
-                  'XI',
-                ][i]
-                : (i == 0 ? 12 : i).toString(),
+        text: _hourLabel(i),
         style: TextStyle(
           color: theme.analogClockNumbers,
           fontSize:
@@ -1822,6 +1841,8 @@ class ClockPainter extends CustomPainter {
         oldDelegate.backgroundPainter != backgroundPainter ||
         oldDelegate.displayFontFamily != displayFontFamily ||
         oldDelegate.clockFace != clockFace ||
+        oldDelegate.solarArc != solarArc ||
+        oldDelegate.minimalStyle != minimalStyle ||
         oldDelegate.handStyle != handStyle ||
         oldDelegate.numeralStyle != numeralStyle ||
         oldDelegate.clockFaceImage != clockFaceImage ||

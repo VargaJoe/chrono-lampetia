@@ -191,6 +191,36 @@ void main() {
   );
 
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('minimal styles require an exact name and survive a restart', () async {
+    final storage = MemoryStorage();
+    final service = SkinPackageService(storage: storage);
+    final skin = skinJson();
+    for (final style in ['line', 'sunArc', 'disc']) {
+      skin['effects'] = {'minimalStyle': style};
+      final installed = await service.importBytes(
+        packageBytes(skin: skin),
+        replace: true,
+      );
+      final reader = SkinPackageService(storage: storage);
+      await reader.initialize();
+      expect(reader.configurations[installed.id]!.effects!.minimalStyle, style);
+    }
+    final revision = service.installed.single.revision;
+    for (final invalid in [null, '', 'sunarc', ' disc', false, 1, [], {}]) {
+      skin['effects'] = {'minimalStyle': invalid};
+      await expectLater(
+        service.importBytes(packageBytes(skin: skin), replace: true),
+        throwsA(
+          isA<SkinPackageException>().having(
+            (error) => error.message,
+            'message',
+            contains('Unsupported minimalStyle'),
+          ),
+        ),
+      );
+      expect(service.installed.single.revision, revision);
+    }
+  });
   test(
     'botanical packages retain native components and face choices across restart',
     () async {
@@ -384,7 +414,8 @@ void main() {
       addTearDown(() => temporary.delete(recursive: true));
       final storage = FileSkinPackageStorage(directoryPath: temporary.path);
       final service = SkinPackageService(storage: storage);
-      final ids = List.generate(16, (i) => 'community.test$i')..sort();
+      const limit = SkinPackageService.maxInstalledPackages;
+      final ids = List.generate(limit, (i) => 'community.test$i')..sort();
       for (final id in ids) {
         await service.importBytes(packageBytes(skin: skinJson(id: id)));
       }
@@ -405,7 +436,7 @@ void main() {
           isA<SkinPackageException>().having(
             (error) => error.message,
             'message',
-            contains('At most 16'),
+            contains('At most $limit'),
           ),
         ),
       );
@@ -418,7 +449,7 @@ void main() {
       expect(imported.id, 'community.new');
       expect(service.installed.single.id, imported.id);
       expect(service.unavailablePackageIds, ids.skip(1).toList());
-      expect(await storage.readIndex(), hasLength(16));
+      expect(await storage.readIndex(), hasLength(limit));
     },
   );
 
